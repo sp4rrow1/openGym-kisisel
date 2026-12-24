@@ -11,6 +11,8 @@
 import { cleanCircuit } from './circuit.js'
 import { normalizeTempo } from './tempo.js'
 import { cleanRepHold } from './rep-hold.ts'
+import { cleanRirTarget } from './rir-target.ts'
+import { cleanWeekGoal } from './week-goal.ts'
 import { warmupModeOf, ownRowsOf } from './warmup-ramp.js'
 import { routineNoteOf } from './routine-note.ts'
 import { EXIDX, canonicalExId, isBodyweightEq, isCustomEx } from './exercises.ts'
@@ -175,6 +177,8 @@ function cleanEx(e, unit) {
   if (e.lastToFailure === true && mode !== 'cardio') o.lastToFailure = true
   // All sets or the ones picked, and the training-max and % back-off numbers.
   Object.assign(o, cleanFailureSets(e, mode), cleanTmFields(e, mode, unit))
+  // The RIR the other sets are aimed at (lib/rir-target.ts).
+  if (mode !== 'cardio' && cleanRirTarget(e.rirTarget)) o.rirTarget = cleanRirTarget(e.rirTarget)
   // Epley deload factor is a per-occurrence progression setting. Omit the default so older
   // exports remain compact and importing them preserves the default 90% behaviour.
   if (e.deloadFactor != null && Number(e.deloadFactor) !== 0.9) o.deloadFactor = e.deloadFactor
@@ -337,6 +341,7 @@ export function buildPlanBundle(S, name) {
     id: r.id, name: r.name, emoji: r.emoji,
     ...(r.prog ? { prog: r.prog } : {}),
     ...(r.excludeFromProgression === true ? { excludeFromProgression: true } : {}),
+    ...(cleanWeekGoal(r.weekGoal) ? { weekGoal: cleanWeekGoal(r.weekGoal) } : {}),
     ...(routineNoteOf(r) ? { note: routineNoteOf(r) } : {}),
     ex: (r.ex || []).map(e => cleanEx(e, unit))
   }))
@@ -430,9 +435,9 @@ export function parsePlan(raw, destinationUnit = 'kg') {
       const inc = Number(e.inc)   // a string step passed "> 0" and then reached the weight sums as one
       const engine = { ...cleanFailureSets(e, modeOf(e)), ...cleanTmFields(e, modeOf(e), sourceUnit || destination) }
       const { tm: _tm, tmU: _tmU, tmInc: _tmInc, accPct: _accPct, intSets: _intSets, intReps: _intReps, intPct: _intPct, intWins: _intWins, backoffPct: _backoffPct, backoffReps: _backoffReps, failureSets: _failureSets, ...e2 } = e
-      const { warmupSets, warmup: _warmup, warmupRows: _warmupRows, intensifier, restSec, restOff: _restOff, warmupRestSec, warmupRestOff: _warmOff, sideRestSec: _sideRest, sideRestOff: _sideOff, subs: _subs, subCfg: _subCfg, nextRestSec: _nextRestSec, nextRestOff: _nextRestOff, pyramid: _pyramid, pyramidRest: _pyramidRest, pyramidWeight: _pyramidWeight, sgName: _sgName, sgRest: _sgRest, sgGap: _sgGap, sgCircuit: _sgCircuit, incline: _incline, level: _level, tempo: _tempo, repHold: _repHold, inc: _inc, ...passthrough } = e2
+      const { warmupSets, warmup: _warmup, warmupRows: _warmupRows, intensifier, restSec, restOff: _restOff, warmupRestSec, warmupRestOff: _warmOff, sideRestSec: _sideRest, sideRestOff: _sideOff, subs: _subs, subCfg: _subCfg, nextRestSec: _nextRestSec, nextRestOff: _nextRestOff, pyramid: _pyramid, pyramidRest: _pyramidRest, pyramidWeight: _pyramidWeight, sgName: _sgName, sgRest: _sgRest, sgGap: _sgGap, sgCircuit: _sgCircuit, incline: _incline, level: _level, tempo: _tempo, repHold: _repHold, rirTarget: _rirTarget, inc: _inc, ...passthrough } = e2
       if (!known.has(passthrough.id)) passthrough.id = canonicalExId(passthrough.id)
-      return convertedExercise({ ...passthrough, ...engine, ...cleanNextRest(e), ...(pyramid.length ? { pyramid } : {}), ...(pyramidRest.length ? { pyramidRest } : {}), ...(pyramidWeight.length ? { pyramidWeight } : {}), ...(warm ? { warmupSets: warm } : {}), ...warmChoice, ...(intens ? { intensifier: intens } : {}), ...(rest ? { restSec: rest } : restOff ? { restOff: true } : {}), ...(warmOff ? { warmupRestOff: true } : warmRest ? { warmupRestSec: warmRest } : {}), ...(sideOff ? { sideRestOff: true } : sideRest ? { sideRestSec: sideRest } : {}), ...(subs.length ? { subs } : {}), ...(sgName ? { sgName } : {}), ...(sgRest ? { sgRest } : {}), ...(sgGap ? { sgGap } : {}), ...(sgCircuit ? { sgCircuit } : {}), ...(incline > 0 ? { incline } : {}), ...(level > 0 ? { level } : {}), ...(Number.isFinite(inc) && inc > 0 ? { inc } : {}), ...(normalizeTempo(_tempo) ? { tempo: normalizeTempo(_tempo) } : {}), ...(modeOf(e) === 'reps' && cleanRepHold(_repHold) ? { repHold: cleanRepHold(_repHold) } : {}) }, sourceUnit || destination, destination)
+      return convertedExercise({ ...passthrough, ...engine, ...cleanNextRest(e), ...(pyramid.length ? { pyramid } : {}), ...(pyramidRest.length ? { pyramidRest } : {}), ...(pyramidWeight.length ? { pyramidWeight } : {}), ...(warm ? { warmupSets: warm } : {}), ...warmChoice, ...(intens ? { intensifier: intens } : {}), ...(rest ? { restSec: rest } : restOff ? { restOff: true } : {}), ...(warmOff ? { warmupRestOff: true } : warmRest ? { warmupRestSec: warmRest } : {}), ...(sideOff ? { sideRestOff: true } : sideRest ? { sideRestSec: sideRest } : {}), ...(subs.length ? { subs } : {}), ...(sgName ? { sgName } : {}), ...(sgRest ? { sgRest } : {}), ...(sgGap ? { sgGap } : {}), ...(sgCircuit ? { sgCircuit } : {}), ...(incline > 0 ? { incline } : {}), ...(level > 0 ? { level } : {}), ...(Number.isFinite(inc) && inc > 0 ? { inc } : {}), ...(normalizeTempo(_tempo) ? { tempo: normalizeTempo(_tempo) } : {}), ...(modeOf(e) === 'reps' && cleanRepHold(_repHold) ? { repHold: cleanRepHold(_repHold) } : {}), ...(modeOf(e) !== 'cardio' && cleanRirTarget(_rirTarget) ? { rirTarget: cleanRirTarget(_rirTarget) } : {}) }, sourceUnit || destination, destination)
     })
   }))
   // Exercise units (#657): only kg or lb, and only for exercises the plan still holds.
@@ -512,6 +517,7 @@ export function mergePlan(s, bundle, { schedule, rename = false } = {}) {
       emoji: r.emoji,
       ...(r.prog ? { prog: r.prog } : {}),
       ...(r.excludeFromProgression === true ? { excludeFromProgression: true } : {}),
+      ...(cleanWeekGoal(r.weekGoal) ? { weekGoal: cleanWeekGoal(r.weekGoal) } : {}),
       ...(routineNoteOf(r) ? { note: routineNoteOf(r) } : {}),
       ex: (r.ex || []).map(e => ({ ...e, id: exIdMap[e.id] || canonicalExId(e.id) }))
     })

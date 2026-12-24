@@ -6183,4 +6183,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "Teljes másolat minden edzés vagy rutinszerkesztés után, naponta egy fájl.",
   "The last 14 are kept in the folder you choose.": "Az utolsó 14 marad meg az általad választott mappában.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "Cél RIR",
+  "Target: RIR {0}": "Cél: RIR {0}",
+  "Target: failure": "Cél: bukás",
+  "Weekly goal": "Heti cél",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "Fix nap nélküli edzéstervhez. A Kezdőlap számolja, és egy koppintással hozzáadja.",
+  "The reps to leave in the tank on every set not taken to failure.": "Tartalékban hagyott ismétlések minden nem bukásig vitt sorozatban.",
 }

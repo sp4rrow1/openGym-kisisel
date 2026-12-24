@@ -6180,4 +6180,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "Her antrenman veya rutin düzenlemesinden sonra tam bir kopya, günde bir dosya.",
   "The last 14 are kept in the folder you choose.": "Son 14 kopya seçtiğin klasörde tutulur.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "Hedef RIR",
+  "Target: RIR {0}": "Hedef: RIR {0}",
+  "Target: failure": "Hedef: tükeniş",
+  "Weekly goal": "Haftalık hedef",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "Sabit günü olmayan rutinler için. Ana sayfa sayar ve tek dokunuşla antrenmana ekler.",
+  "The reps to leave in the tank on every set not taken to failure.": "Tükenişe gidilmeyen her sette bırakılacak tekrar sayısı.",
 }

@@ -6111,4 +6111,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "ワークアウトやルーティンを編集するたびに完全なコピーを作成し、1日1ファイルにします。",
   "The last 14 are kept in the folder you choose.": "最新の14件が、選んだフォルダに保存されます。",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "目標RIR",
+  "Target: RIR {0}": "目標: RIR {0}",
+  "Target: failure": "目標: 限界",
+  "Weekly goal": "週間目標",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "曜日固定なしのメニュー用。ホームで回数を数え、1タップで追加できます。",
+  "The reps to leave in the tank on every set not taken to failure.": "限界まで追い込まないセットで残す回数。",
 }

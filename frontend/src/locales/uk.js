@@ -6177,4 +6177,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "Повна копія після кожного тренування чи зміни рутини, один файл на день.",
   "The last 14 are kept in the folder you choose.": "Останні 14 копій зберігаються в обраній вами теці.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "Цільовий RIR",
+  "Target: RIR {0}": "Ціль: RIR {0}",
+  "Target: failure": "Ціль: відмова",
+  "Weekly goal": "Тижнева ціль",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "Для програми без дня. Головна рахує її й додає одним дотиком.",
+  "The reps to leave in the tank on every set not taken to failure.": "Повтори в запасі в кожному підході не до відмови.",
 }

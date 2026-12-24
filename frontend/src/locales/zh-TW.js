@@ -6173,4 +6173,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "每次完成訓練或編輯課表後存一份完整副本，每天一個檔案。",
   "The last 14 are kept in the folder you choose.": "最近 14 份會保留在你選擇的資料夾。",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "目標 RIR",
+  "Target: RIR {0}": "目標：RIR {0}",
+  "Target: failure": "目標：力竭",
+  "Weekly goal": "每週目標",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "用於無固定日期的課表。首頁會計算次數，點一下即可加入訓練。",
+  "The reps to leave in the tank on every set not taken to failure.": "每組未練至力竭時保留的次數。",
 }

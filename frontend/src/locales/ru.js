@@ -6184,4 +6184,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "Полная копия после каждой тренировки или правки программы, один файл в день.",
   "The last 14 are kept in the folder you choose.": "Последние 14 копий хранятся в выбранной вами папке.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "Целевой RIR",
+  "Target: RIR {0}": "Цель: RIR {0}",
+  "Target: failure": "Цель: отказ",
+  "Weekly goal": "Цель на неделю",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "Для программы без дня. Главная считает её и добавляет в одно касание.",
+  "The reps to leave in the tank on every set not taken to failure.": "Повторы в запасе в каждом подходе не до отказа.",
 }

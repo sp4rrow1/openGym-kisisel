@@ -6180,4 +6180,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "Una copia completa tras cada entreno o edición de rutina, un archivo por día.",
   "The last 14 are kept in the folder you choose.": "Se guardan las últimas 14 en la carpeta que elijas.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "RIR objetivo",
+  "Target: RIR {0}": "Objetivo: RIR {0}",
+  "Target: failure": "Objetivo: fallo",
+  "Weekly goal": "Objetivo semanal",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "Para rutinas sin día fijo. Inicio la cuenta y la añade con un toque.",
+  "The reps to leave in the tank on every set not taken to failure.": "Reps en reserva en cada serie sin llegar al fallo.",
 }

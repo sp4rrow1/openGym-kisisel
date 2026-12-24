@@ -97,6 +97,8 @@ export interface ExerciseCfg {
   backoffReps?: unknown
   /** Sets taken to failure: 'all' or 1-based set numbers. */
   failureSets?: unknown
+  /** Reps to leave in the tank on the other sets (lib/rir-target.ts), 1 to 5. */
+  rirTarget?: unknown
   bodyweight?: unknown
   side?: unknown
   /** How it is logged: 'reps', 'time', 'cardio' or 'distance' (lib/history/modes.ts modeOf). */

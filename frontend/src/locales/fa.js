@@ -6146,4 +6146,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "بعد از هر تمرین یا ویرایش روتین یک نسخه کامل، روزی یک فایل.",
   "The last 14 are kept in the folder you choose.": "۱۴ نسخه آخر در پوشه‌ای که انتخاب می‌کنید نگه داشته می‌شود.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "RIR هدف",
+  "Target: RIR {0}": "هدف: RIR {0}",
+  "Target: failure": "هدف: ناتوانی",
+  "Weekly goal": "هدف هفتگی",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "برای برنامه بدون روز ثابت. خانه آن را می‌شمارد و با یک لمس به تمرین اضافه می‌کند.",
+  "The reps to leave in the tank on every set not taken to failure.": "تکرار ذخیره در هر ست که به ناتوانی نمی‌رسد.",
 }

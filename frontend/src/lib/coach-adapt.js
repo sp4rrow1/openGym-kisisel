@@ -87,7 +87,7 @@ function swapConfig(s, entry, c, open) {
     mode: _mode, sec: _sec, min: _min, speed: _speed, incline: _incline, level: _level, m: _m,
     pyramid: _pyr, pyramidRest: _pyrRest, pyramidWeight: _pyrW,
     intensifier: _int, warmup: _wu, warmupRows: _wuRows,
-    bands: _bands, lastToFailure: _fail, subs: _subs, subCfg: _subCfg,
+    bands: _bands, lastToFailure: _fail, rirTarget: _rirTarget, subs: _subs, subCfg: _subCfg,
     rowReps: _rowReps, dup: _dup, backoff: _backoff, backoffStep: _backoffStep,
     // Engine v2 port: the sets to failure, a training max and its stamps, % back-off.
     failureSets: _failSets, tm: _tm, tmU: _tmU, tmInc: _tmInc, wk: _wk, ph: _ph,

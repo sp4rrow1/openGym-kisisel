@@ -6180,4 +6180,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "운동을 마치거나 루틴을 편집할 때마다 전체 사본을 저장하며, 하루에 파일 하나입니다.",
   "The last 14 are kept in the folder you choose.": "선택한 폴더에 최근 14개가 보관됩니다.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "목표 RIR",
+  "Target: RIR {0}": "목표: RIR {0}",
+  "Target: failure": "목표: 실패지점",
+  "Weekly goal": "주간 목표",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "요일이 정해지지 않은 루틴용. 홈에서 횟수를 세고 한 번 탭해 추가합니다.",
+  "The reps to leave in the tank on every set not taken to failure.": "실패지점까지 가지 않는 세트마다 남겨둘 반복 수.",
 }

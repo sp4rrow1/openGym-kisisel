@@ -6176,4 +6176,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "Pilna kopija po kiekvienos treniruotės ar rutinos pakeitimo, vienas failas per dieną.",
   "The last 14 are kept in the folder you choose.": "Paskutinės 14 kopijų laikomos tavo pasirinktame aplanke.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "Tikslinis RIR",
+  "Target: RIR {0}": "Tikslas: RIR {0}",
+  "Target: failure": "Tikslas: iki negalėjimo",
+  "Weekly goal": "Savaitės tikslas",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "Programai be fiksuotos dienos. Pradžia ją skaičiuoja ir prideda vienu bakstelėjimu.",
+  "The reps to leave in the tank on every set not taken to failure.": "Liekami pakartojimai kiekvienoje serijoje, nedaromoje iki negalėjimo.",
 }

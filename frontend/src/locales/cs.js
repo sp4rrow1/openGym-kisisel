@@ -6146,4 +6146,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "Úplná kopie po každém tréninku nebo úpravě rutiny, jeden soubor na den.",
   "The last 14 are kept in the folder you choose.": "V tvé složce se uchovává posledních 14 kopií.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "Cílové RIR",
+  "Target: RIR {0}": "Cíl: RIR {0}",
+  "Target: failure": "Cíl: selhání",
+  "Weekly goal": "Týdenní cíl",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "Pro plán bez pevného dne. Přehled ho počítá a přidá do tréninku jedním klepnutím.",
+  "The reps to leave in the tank on every set not taken to failure.": "Opakování v zásobě u každé série, která nejde do selhání.",
 }

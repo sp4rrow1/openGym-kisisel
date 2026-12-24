@@ -6086,4 +6086,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "עותק מלא אחרי כל אימון או עריכת שגרה, קובץ אחד ביום.",
   "The last 14 are kept in the folder you choose.": "14 העותקים האחרונים נשמרים בתיקייה שתבחר.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "יעד RIR",
+  "Target: RIR {0}": "יעד: RIR {0}",
+  "Target: failure": "יעד: כשל",
+  "Weekly goal": "יעד שבועי",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "לתוכנית ללא יום קבוע. הבית סופר אותה ומוסיף לאימון בלחיצה אחת.",
+  "The reps to leave in the tank on every set not taken to failure.": "החזרות להשאיר במאגר בכל סט שלא מגיע לכשל.",
 }

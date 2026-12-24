@@ -6227,4 +6227,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "En fullständig kopia efter varje pass eller rutinändring, en fil per dag.",
   "The last 14 are kept in the folder you choose.": "De 14 senaste sparas i mappen du väljer.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "Mål-RIR",
+  "Target: RIR {0}": "Mål: RIR {0}",
+  "Target: failure": "Mål: failure",
+  "Weekly goal": "Veckomål",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "För ett pass utan fast dag. Hem räknar det och lägger till med ett tryck.",
+  "The reps to leave in the tank on every set not taken to failure.": "Repetitioner kvar i tanken på varje set som inte körs till failure.",
 }

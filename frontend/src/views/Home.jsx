@@ -17,6 +17,7 @@ import LineChart from '../components/LineChart.jsx'
 import Icon from '../components/Icon.jsx'
 import CardHead from '../components/CardHead.jsx'
 import QueueRow from '../components/QueueRow.jsx'
+import WeekGoals from '../components/WeekGoals.jsx'
 import MiniBodyMap from '../components/MiniBodyMap.jsx'
 import { queueOf, queueView, weekTally } from '../lib/queue.ts'
 import { workoutsLeft } from '../lib/week-left.js'
@@ -239,6 +240,9 @@ export default function Home() {
           : routine ? <span className="row" style={{ gap: 8 }}><MiniBodyMap routines={todayRoutines} body={S.body} /><span className="tag acc">{t('Start')}</span></span>
           : <Icon name="plus" className="chev" />}
       </div>}
+      {/* Routines with a number of times a week and no fixed day (lib/week-goal.ts). A day trained in
+          separate sessions, or one already done, starts the routine on its own. */}
+      <WeekGoals S={S} todayIds={todayRoutines.map(r => r.id)} todayOpen={!doneToday && !splitDay} />
       {/* openNutrition's fasting window (lib/sister-nutrition.js), when this device is linked. */}
       <FastingLine />
       {/* The row above starts today's plan in one tap, and so does the Start button in the tab

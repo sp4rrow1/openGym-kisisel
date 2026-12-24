@@ -6259,4 +6259,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "প্রতিটি ওয়ার্কআউট বা রুটিন বদলের পর একটি পূর্ণ কপি, দিনে একটি ফাইল।",
   "The last 14 are kept in the folder you choose.": "আপনার বেছে নেওয়া ফোল্ডারে শেষ ১৪টি রাখা হয়।",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "লক্ষ্য RIR",
+  "Target: RIR {0}": "লক্ষ্য: RIR {0}",
+  "Target: failure": "লক্ষ্য: ফেইলিওর",
+  "Weekly goal": "সাপ্তাহিক লক্ষ্য",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "নির্দিষ্ট দিনহীন রুটিনের জন্য। হোম এটি গোনে এবং এক ট্যাপে ওয়ার্কআউটে যোগ করে।",
+  "The reps to leave in the tank on every set not taken to failure.": "ফেইলিওর পর্যন্ত না নেওয়া প্রতিটি সেটে হাতে রাখা রেপ।",
 }

@@ -6235,4 +6235,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "نسخة كاملة بعد كل تمرين أو تعديل روتين، ملف واحد في اليوم.",
   "The last 14 are kept in the folder you choose.": "يُحتفظ بآخر 14 نسخة في المجلد الذي تختاره.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "الهدف RIR",
+  "Target: RIR {0}": "الهدف: RIR {0}",
+  "Target: failure": "الهدف: الفشل العضلي",
+  "Weekly goal": "الهدف الأسبوعي",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "لروتين بدون يوم ثابت. تحسبه الرئيسية وتضيفه للتمرين بلمسة واحدة.",
+  "The reps to leave in the tank on every set not taken to failure.": "التكرارات المتبقية في كل مجموعة لا تصل إلى الفشل العضلي.",
 }

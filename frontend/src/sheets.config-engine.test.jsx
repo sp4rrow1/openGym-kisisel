@@ -53,6 +53,17 @@ describe('exercise settings: training-max rules', () => {
   })
   afterEach(() => { act(() => { mounted.splice(0).forEach(([root, host]) => { root.unmount(); host.remove() }) }) })
 
+  it('a target RIR is saved, and Off takes it away', () => {
+    const { host, onSave } = open(base)
+    pick(host, 'Target RIR', 'RIR 2')
+    save(host)
+    expect(saved(onSave).rirTarget).toBe(2)
+    const again = open({ ...base, rirTarget: 2 })
+    pick(again.host, 'Target RIR', 'Off')
+    save(again.host)
+    expect(saved(again.onSave)).not.toHaveProperty('rirTarget')
+  })
+
   it('picking 5/3/1 and a training max saves prog, tm and the unit it was typed in', () => {
     const { host, onSave } = open(base)
     pick(host, 'Rule', '5/3/1')
@@ -226,6 +237,7 @@ describe('exercise settings: an existing slot saved unchanged', () => {
     'plain linear': { ...base, prog: 'linear', inc: 2.5 },
     'last set to failure': { ...base, lastToFailure: true },
     'picked failure sets': { ...base, failureSets: [1, 3] },
+    'an RIR target beside failure': { ...base, lastToFailure: true, rirTarget: 1 },
     'all sets to failure': { ...base, failureSets: 'all' },
     'back-off by the step': { ...base, inc: 2.5, backoff: true },
     'back-off by a share': { ...base, inc: 2.5, backoff: true, backoffPct: 85, backoffReps: 8 },

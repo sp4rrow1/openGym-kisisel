@@ -6145,4 +6145,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "Satu salinan lengkap setelah tiap latihan atau perubahan rutinitas, satu berkas per hari.",
   "The last 14 are kept in the folder you choose.": "14 salinan terakhir disimpan di folder yang kamu pilih.",
   "iCloud Drive": "iCloud Drive",
-};
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "Target RIR",
+  "Target: RIR {0}": "Target: RIR {0}",
+  "Target: failure": "Target: gagal otot",
+  "Weekly goal": "Target mingguan",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "Untuk rutinitas tanpa hari tetap. Beranda menghitungnya dan menambahkannya dengan sekali ketuk.",
+  "The reps to leave in the tank on every set not taken to failure.": "Sisa repetisi di tiap set yang tidak sampai gagal.",
+}

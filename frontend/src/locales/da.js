@@ -6119,4 +6119,11 @@ export default {
   "A copy every day in iCloud Drive or any folder in Files.": "En kopi hver dag i iCloud Drive eller en hvilken som helst mappe i Filer.",
   "A full copy after each workout or routine edit, one file per day.": "En fuld kopi efter hver træning eller rutineændring, én fil om dagen.",
   "The last 14 are kept in the folder you choose.": "De seneste 14 gemmes i den mappe, du vælger.",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "Mål-RIR",
+  "Target: RIR {0}": "Mål: RIR {0}",
+  "Target: failure": "Mål: failure",
+  "Weekly goal": "Ugemål",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "Til et program uden fast dag. Hjem tæller det og tilføjer det med ét tryk.",
+  "The reps to leave in the tank on every set not taken to failure.": "Gentagelser i reserve i hvert sæt, der ikke køres til failure.",
 }

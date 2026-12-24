@@ -6191,4 +6191,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "สำเนาเต็มหลังทุกเวิร์กเอาต์หรือการแก้ไขรูทีน วันละหนึ่งไฟล์",
   "The last 14 are kept in the folder you choose.": "เก็บสำเนา 14 ชุดล่าสุดไว้ในโฟลเดอร์ที่คุณเลือก",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "เป้าหมาย RIR",
+  "Target: RIR {0}": "เป้าหมาย: RIR {0}",
+  "Target: failure": "เป้าหมาย: หมดแรง",
+  "Weekly goal": "เป้าหมายรายสัปดาห์",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "สำหรับโปรแกรมที่ไม่มีวันตายตัว หน้าแรกจะนับและเพิ่มลงการฝึกได้ในแตะเดียว",
+  "The reps to leave in the tank on every set not taken to failure.": "จำนวนครั้งที่เหลือไว้ในแต่ละเซ็ตที่ไม่เล่นจนหมดแรง",
 }

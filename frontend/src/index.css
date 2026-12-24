@@ -4150,6 +4150,9 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .recap-most .icn{flex:none}
 
 /* Home's week countdown under the strip (#753) */
+/* a set's planned effort, under its row (lib/rir-target.ts) */
+.settarget{margin:-2px 0 6px;font-size:var(--fs-caption);color:var(--label-2);text-align:center}
+.settarget.fail{color:var(--orange-ink)}
 .wkleft{margin:6px 0 2px;text-align:center}
 .wkleft.done{color:var(--green-ink)}
 

@@ -3,6 +3,7 @@ import { useCircuit } from './store/useCircuit.js'
 import { CircuitResults } from './components/CircuitCard.jsx'
 import { normalizeTempo, repSec } from './lib/tempo.js'
 import { cleanRepHold, REP_HOLD_MAX } from './lib/rep-hold.ts'
+import { cleanRirTarget, RIR_TARGET_MAX } from './lib/rir-target.ts'
 import { Fragment, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from './store/useStore.js'
 import { exView, exUnitPin, exUnitOf, exUnitTag, withExUnit, profileUnit, viewTarget, storedTarget, storedBar, viewEntry, viewRow, shownWeight } from './lib/ex-unit.js'
@@ -2959,7 +2960,8 @@ function ExConfig({ ex, existing, onSave, onDelete, onReplace, close, routine, i
     // Sets to failure (lib/failure-selection.ts): "Last set" stays the `lastToFailure` flag older
     // apps read, all or picked sets are `failureSets`, and none writes nothing, so a plan that
     // never asked keeps its shape.
-    const withFailure = failureFieldsOf(failureSetsOf(c), sets)
+    const rirTarget = cleanRirTarget(c.rirTarget)
+    const withFailure = { ...failureFieldsOf(failureSetsOf(c), sets), ...(rirTarget ? { rirTarget } : {}) }
     // The warm-ups' own rest and the break between sides (Discord "set-specific rest timers"):
     // optional fields, written only when chosen, so a config that never touched them keeps its
     // exact shape and rests as it always did (lib/supersetFlow.js warmupRestSecFor, sideRestFor).
@@ -3029,6 +3031,7 @@ function ExConfig({ ex, existing, onSave, onDelete, onReplace, close, routine, i
       }
       // A pyramid has its own Max set for this, so the flag is not offered (or kept) there.
       if (!list.length) Object.assign(out, withFailure)
+      else if (rirTarget) out.rirTarget = rirTarget
       saveAs(out)
     }
   }
@@ -3344,6 +3347,11 @@ function ExConfig({ ex, existing, onSave, onDelete, onReplace, close, routine, i
           </div>}
         </>
       })()}
+      {/* The effort of the other sets (lib/rir-target.ts), shown beside each one in the workout. */}
+      <SelectRow icon="target" iconTint="var(--purple)" title={t('Target RIR')} value={cleanRirTarget(c.rirTarget)}
+        onChange={v => setC(x => ({ ...x, rirTarget: v || undefined }))}
+        options={[{ value: 0, label: t('Off'), subtitle: t('The reps to leave in the tank on every set not taken to failure.') },
+          ...Array.from({ length: RIR_TARGET_MAX }, (_, i) => ({ value: i + 1, label: t('RIR') + ' ' + (i + 1) }))]} />
       {mode === 'reps' && <Row icon="steps" iconTint="var(--acc)" title={t('Pyramid sets')}
         subtitle={t('A different rep target for each set, e.g. 12 · 8 · 6 · Max · 12.')}>
         <Switch checked={pyramid} onChange={v => setC(x => (v
@@ -4591,26 +4599,29 @@ function beginBackfill({ iso, time, durationMin, routineIds, replaceId }) {
 // with no exercises, is shown disabled and tagged. Picking one appends its entries (each
 // stamped with its `rid`), extends `s.active.routineIds`, and re-derives the session name.
 // `s.active.cur` is left where it is — the appended block is reached by scrolling / Next.
+export function addRoutineToActive(id) {
+  const st = S()
+  const r = st.routines.find(x => x.id === id)
+  if (!st.active || !r?.ex?.length || [].concat(st.active.routineIds || []).includes(id)) return
+  const entries = buildSessionEntries(sessionHistory(st), r).map(e => ({ ...e, rid: r.id }))
+  update(s => {
+    if (!s.active) return
+    // A session kept out of progression as a whole (the header ⋮) keeps the routine's
+    // exercises out too, the same as an exercise added on its own.
+    s.active.entries.push(...entries.map(e => joinSessionNoProg(s.active, e)))
+    s.active.routineIds = [...[].concat(s.active.routineIds || []), r.id]
+    if (!s.active.customName) {
+      s.active.name = deriveSessionName(s.active.routineIds.map(rid => s.routines.find(x => x.id === rid)?.name).filter(Boolean))
+    }
+  })
+  toast(t('{0} added ({1})', r.name, exCount(r.ex.length)))
+}
 function AddRoutineToSession({ close }) {
   const st = useStore(s => s.S)
   const active = st.active
   if (!active) return null
   const inSession = new Set([].concat(active.routineIds || []))
-  const add = r => {
-    const entries = buildSessionEntries(sessionHistory(st), r).map(e => ({ ...e, rid: r.id }))
-    update(s => {
-      if (!s.active) return
-      // A session kept out of progression as a whole (the header ⋮) keeps the routine's
-      // exercises out too, the same as an exercise added on its own.
-      s.active.entries.push(...entries.map(e => joinSessionNoProg(s.active, e)))
-      s.active.routineIds = [...[].concat(s.active.routineIds || []), r.id]
-      if (!s.active.customName) {
-        s.active.name = deriveSessionName(s.active.routineIds.map(id => s.routines.find(x => x.id === id)?.name).filter(Boolean))
-      }
-    })
-    close()
-    toast(t('{0} added ({1})', r.name, exCount(r.ex.length)))
-  }
+  const add = r => { close(); addRoutineToActive(r.id) }
   return <>
     <h3>{t('Add routine')}</h3>
     <div className="list">

@@ -17,6 +17,7 @@ import { circuitLine, modeName, MODE_HINT } from '../lib/circuit-copy.js'
 import { fmtRest } from '../lib/duration.js'
 import Icon from '../components/Icon.jsx'
 import { glyphOf } from '../lib/glyphs.js'
+import { cleanWeekGoal, WEEK_GOAL_MAX } from '../lib/week-goal.ts'
 import { Button, Row, SelectRow, Switch } from '../components/ui.jsx'
 import { shareRoutineSheet } from '../components/RoutineShare.jsx'
 import SwipeRow from '../components/SwipeRow.jsx'
@@ -561,6 +562,15 @@ export default function RoutineEdit() {
       {/* How the routine runs (lib/circuit.js): set by set, or on the clock as one circuit. */}
       <SelectRow icon="stopwatch" title={t('Routine type')} sheetTitle={t('Routine type')} value={routineType} onChange={pickRoutineType}
         options={['regular', 'circuit', 'amrap', 'emom', 'intervals', 'runwalk'].map(v => ({ value: v, label: typeName(v), subtitle: t(v === 'regular' ? 'Set by set, at your own pace. Supersets welcome.' : MODE_HINT[v]) }))} />
+      {/* How many times a week, for a routine with no fixed day (lib/week-goal.ts). */}
+      <SelectRow icon="target" iconTint="var(--green)" title={t('Weekly goal')} sheetTitle={t('Weekly goal')}
+        value={cleanWeekGoal(r.weekGoal)} onChange={v => update(s => {
+          const routine = s.routines.find(x => x.id === id)
+          if (v) routine.weekGoal = v
+          else delete routine.weekGoal
+        })}
+        options={[{ value: 0, label: t('Off'), subtitle: t('For a routine with no fixed day. Home counts it and adds it to a workout with one tap.') },
+          ...Array.from({ length: WEEK_GOAL_MAX }, (_, i) => ({ value: i + 1, label: String(i + 1) }))]} />
       {/* Two controls that read alike and are not (issue #294). Progression picks how this
           routine's own targets move, and "No automatic progression" keeps them where they are.
           This switch decides whether the routine's workouts count at all: a deload routine's

@@ -6086,4 +6086,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "Täysi kopio jokaisen treenin tai rutiinimuutoksen jälkeen, yksi tiedosto päivässä.",
   "The last 14 are kept in the folder you choose.": "Viimeiset 14 säilyvät valitsemassasi kansiossa.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "Tavoite-RIR",
+  "Target: RIR {0}": "Tavoite: RIR {0}",
+  "Target: failure": "Tavoite: failure",
+  "Weekly goal": "Viikkotavoite",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "Ohjelmalle ilman kiinteää päivää. Koti laskee sen ja lisää treeniin yhdellä napautuksella.",
+  "The reps to leave in the tank on every set not taken to failure.": "Varastoon jätettävät toistot sarjoissa, joita ei tehdä loppuun.",
 }

@@ -6146,4 +6146,11 @@ export default {
   "A full copy after each workout or routine edit, one file per day.": "Một bản sao đầy đủ sau mỗi buổi tập hoặc lần sửa giáo án, mỗi ngày một tệp.",
   "The last 14 are kept in the folder you choose.": "14 bản gần nhất được giữ trong thư mục bạn chọn.",
   "iCloud Drive": "iCloud Drive",
+  // --- RIR targets and weekly routine goals ---
+  "Target RIR": "RIR mục tiêu",
+  "Target: RIR {0}": "Mục tiêu: RIR {0}",
+  "Target: failure": "Mục tiêu: kiệt sức",
+  "Weekly goal": "Mục tiêu tuần",
+  "For a routine with no fixed day. Home counts it and adds it to a workout with one tap.": "Cho lịch tập không cố định ngày. Trang chủ sẽ đếm và thêm chỉ với một chạm.",
+  "The reps to leave in the tank on every set not taken to failure.": "Số lần lặp giữ lại ở mỗi hiệp không tập tới kiệt sức.",
 };
