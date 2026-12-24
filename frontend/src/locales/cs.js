@@ -6141,4 +6141,9 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} na stranu ({1} s kotouči)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} na stranu ({1} s kotouči) na {2} tyči",
+  // --- iCloud Drive: the backup folder on iPhone (#161) ---
+  "A copy every day in iCloud Drive or any folder in Files.": "Každý den kopie v iCloud Drive nebo v libovolné složce v aplikaci Soubory.",
+  "A full copy after each workout or routine edit, one file per day.": "Úplná kopie po každém tréninku nebo úpravě rutiny, jeden soubor na den.",
+  "The last 14 are kept in the folder you choose.": "V tvé složce se uchovává posledních 14 kopií.",
+  "iCloud Drive": "iCloud Drive",
 }

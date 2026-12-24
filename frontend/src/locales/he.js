@@ -6082,4 +6082,8 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} לכל צד ({1} בצלחות)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} לכל צד ({1} בצלחות) על מוט {2}",
+  "A copy every day in iCloud Drive or any folder in Files.": "עותק כל יום ב-iCloud Drive או בכל תיקייה באפליקציית קבצים.",
+  "A full copy after each workout or routine edit, one file per day.": "עותק מלא אחרי כל אימון או עריכת שגרה, קובץ אחד ביום.",
+  "The last 14 are kept in the folder you choose.": "14 העותקים האחרונים נשמרים בתיקייה שתבחר.",
+  "iCloud Drive": "iCloud Drive",
 }

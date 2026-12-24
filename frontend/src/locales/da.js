@@ -6115,4 +6115,8 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} pr. side ({1} med skiver)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} pr. side ({1} med skiver) på en {2}-stang",
+  "iCloud Drive": "iCloud Drive",
+  "A copy every day in iCloud Drive or any folder in Files.": "En kopi hver dag i iCloud Drive eller en hvilken som helst mappe i Filer.",
+  "A full copy after each workout or routine edit, one file per day.": "En fuld kopi efter hver træning eller rutineændring, én fil om dagen.",
+  "The last 14 are kept in the folder you choose.": "De seneste 14 gemmes i den mappe, du vælger.",
 }

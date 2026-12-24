@@ -6172,4 +6172,9 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} на сторону ({1} з блинами)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} на сторону ({1} з блинами) на грифі {2}",
+  // --- iCloud Drive: the backup folder on iPhone (#161) ---
+  "A copy every day in iCloud Drive or any folder in Files.": "Копія щодня в iCloud Drive або в будь-якій теці в застосунку «Файли».",
+  "A full copy after each workout or routine edit, one file per day.": "Повна копія після кожного тренування чи зміни рутини, один файл на день.",
+  "The last 14 are kept in the folder you choose.": "Останні 14 копій зберігаються в обраній вами теці.",
+  "iCloud Drive": "iCloud Drive",
 }

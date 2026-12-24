@@ -6168,4 +6168,9 @@ export default {
 
   "{0} per side ({1} with plates)": "單側 {0}（{1} 槓片）",
   "{0} per side ({1} with plates) on a {2} bar": "{2} 槓鈴桿上單側 {0}（{1} 槓片）",
+  // --- iCloud Drive: the backup folder on iPhone (#161) ---
+  "A copy every day in iCloud Drive or any folder in Files.": "每天在 iCloud Drive 或「檔案」中的任一資料夾存一份副本。",
+  "A full copy after each workout or routine edit, one file per day.": "每次完成訓練或編輯課表後存一份完整副本，每天一個檔案。",
+  "The last 14 are kept in the folder you choose.": "最近 14 份會保留在你選擇的資料夾。",
+  "iCloud Drive": "iCloud Drive",
 }

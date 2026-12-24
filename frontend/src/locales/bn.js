@@ -6254,4 +6254,9 @@ export default {
 
   "{0} per side ({1} with plates)": "প্রতি পাশে {0} ({1} প্লেটসহ)",
   "{0} per side ({1} with plates) on a {2} bar": "{2} বারে প্রতি পাশে {0} ({1} প্লেটসহ)",
+  // --- iCloud Drive: the backup folder on iPhone (#161) ---
+  "A copy every day in iCloud Drive or any folder in Files.": "প্রতিদিন iCloud Drive বা Files-এর যেকোনো ফোল্ডারে একটি কপি।",
+  "A full copy after each workout or routine edit, one file per day.": "প্রতিটি ওয়ার্কআউট বা রুটিন বদলের পর একটি পূর্ণ কপি, দিনে একটি ফাইল।",
+  "The last 14 are kept in the folder you choose.": "আপনার বেছে নেওয়া ফোল্ডারে শেষ ১৪টি রাখা হয়।",
+  "iCloud Drive": "iCloud Drive",
 }

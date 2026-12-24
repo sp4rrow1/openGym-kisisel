@@ -6082,4 +6082,8 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} kummallekin puolelle ({1} levypainoilla)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} kummallekin puolelle ({1} levypainoilla, {2}:n tanko)",
+  "A copy every day in iCloud Drive or any folder in Files.": "Kopio joka päivä iCloud Driveen tai mihin tahansa Tiedostot-kansioon.",
+  "A full copy after each workout or routine edit, one file per day.": "Täysi kopio jokaisen treenin tai rutiinimuutoksen jälkeen, yksi tiedosto päivässä.",
+  "The last 14 are kept in the folder you choose.": "Viimeiset 14 säilyvät valitsemassasi kansiossa.",
+  "iCloud Drive": "iCloud Drive",
 }

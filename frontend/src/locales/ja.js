@@ -6107,4 +6107,8 @@ export default {
 
   "{0} per side ({1} with plates)": "片側{0}（プレートで{1}）",
   "{0} per side ({1} with plates) on a {2} bar": "{2}バーの片側に{0}（プレートで{1}）",
+  "A copy every day in iCloud Drive or any folder in Files.": "毎日1回、iCloud Drive または「ファイル」内の任意のフォルダにコピーを保存します。",
+  "A full copy after each workout or routine edit, one file per day.": "ワークアウトやルーティンを編集するたびに完全なコピーを作成し、1日1ファイルにします。",
+  "The last 14 are kept in the folder you choose.": "最新の14件が、選んだフォルダに保存されます。",
+  "iCloud Drive": "iCloud Drive",
 }

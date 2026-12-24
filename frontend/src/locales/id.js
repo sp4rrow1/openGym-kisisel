@@ -6140,4 +6140,9 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} per sisi ({1} dengan pelat)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} per sisi ({1} dengan pelat) di barbel {2}",
+  // --- iCloud Drive: the backup folder on iPhone (#161) ---
+  "A copy every day in iCloud Drive or any folder in Files.": "Salinan setiap hari di iCloud Drive atau folder mana pun di Files.",
+  "A full copy after each workout or routine edit, one file per day.": "Satu salinan lengkap setelah tiap latihan atau perubahan rutinitas, satu berkas per hari.",
+  "The last 14 are kept in the folder you choose.": "14 salinan terakhir disimpan di folder yang kamu pilih.",
+  "iCloud Drive": "iCloud Drive",
 };

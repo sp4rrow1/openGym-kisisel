@@ -6185,4 +6185,9 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} per lato ({1} con dischi)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} per lato ({1} con dischi) su un bilanciere da {2}",
+  // --- iCloud Drive: the backup folder on iPhone (#161) ---
+  "A copy every day in iCloud Drive or any folder in Files.": "Una copia ogni giorno in iCloud Drive o in qualsiasi cartella di File.",
+  "A full copy after each workout or routine edit, one file per day.": "Una copia completa dopo ogni allenamento o modifica di una routine, un file al giorno.",
+  "The last 14 are kept in the folder you choose.": "Le ultime 14 restano nella cartella che scegli.",
+  "iCloud Drive": "iCloud Drive",
 }

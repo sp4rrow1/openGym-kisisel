@@ -6222,4 +6222,9 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} per sida ({1} med skivor)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} per sida ({1} med skivor) på en {2}-stång",
+  // --- iCloud Drive: the backup folder on iPhone (#161) ---
+  "A copy every day in iCloud Drive or any folder in Files.": "En kopia varje dag i iCloud Drive eller valfri mapp i Filer.",
+  "A full copy after each workout or routine edit, one file per day.": "En fullständig kopia efter varje pass eller rutinändring, en fil per dag.",
+  "The last 14 are kept in the folder you choose.": "De 14 senaste sparas i mappen du väljer.",
+  "iCloud Drive": "iCloud Drive",
 }

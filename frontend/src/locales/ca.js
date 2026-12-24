@@ -6204,4 +6204,8 @@ export default {
 
   "{0} per side ({1} with plates)": "{0} per costat ({1} amb discos)",
   "{0} per side ({1} with plates) on a {2} bar": "{0} per costat ({1} amb discos) en una barra de {2}",
+  "A copy every day in iCloud Drive or any folder in Files.": "Una còpia cada dia a iCloud Drive o a qualsevol carpeta de Fitxers.",
+  "A full copy after each workout or routine edit, one file per day.": "Una còpia completa després de cada entrenament o edició de rutina, un fitxer per dia.",
+  "The last 14 are kept in the folder you choose.": "Les últimes 14 es guarden a la carpeta que triïs.",
+  "iCloud Drive": "iCloud Drive",
 }

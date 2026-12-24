@@ -6175,4 +6175,9 @@ export default {
 
   "{0} per side ({1} with plates)": "Taraf başına {0} ({1} disklerle)",
   "{0} per side ({1} with plates) on a {2} bar": "{2} barda taraf başına {0} ({1} disklerle)",
+  // --- iCloud Drive: the backup folder on iPhone (#161) ---
+  "A copy every day in iCloud Drive or any folder in Files.": "Her gün iCloud Drive’da ya da Dosyalar’daki herhangi bir klasörde bir kopya.",
+  "A full copy after each workout or routine edit, one file per day.": "Her antrenman veya rutin düzenlemesinden sonra tam bir kopya, günde bir dosya.",
+  "The last 14 are kept in the folder you choose.": "Son 14 kopya seçtiğin klasörde tutulur.",
+  "iCloud Drive": "iCloud Drive",
 }
