@@ -25,7 +25,7 @@ import { t, tn, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
 import { nameIn, said } from '../lib/a11y-name.js'
 import { api, beacon } from '../lib/api.js'
 import { pyramidRestFor, maxRecordAt, isPyramid, pyramidLabel } from '../lib/pyramid.js'
-import { failureSuffix, hasFailurePlan } from '../lib/failure-selection.ts'
+import { failureSuffix } from '../lib/failure-selection.ts'
 import { insertionIndexAfterCurrentUnit, nextUnfinishedUnit, setProgressHighWater, supersetFlowStep, supersetGapRest, restAfterSet, restOnRecheck, restSecFor, warmupRestSecFor, sideRestFor, ownSetRest, ownExerciseRest, stepUnitIndex, advanceAfterTimedRest, transitionRestFor, restKindAfter } from '../lib/supersetFlow.js'
 import Media from '../components/Media.jsx'
 import WorkoutScrollAnchor from '../components/WorkoutScrollAnchor.jsx'
@@ -100,6 +100,7 @@ import CardioEffortChip from '../components/CardioEffortChip.jsx'
 import { tempoSheet, tempoGuideSheet, repHoldGuideSheet, TempoTag, RepHoldTag } from '../components/Tempo.jsx'
 import { repHoldOf } from '../lib/rep-hold.ts'
 import { setTargetOf } from '../lib/rir-target.ts'
+import { plannedFailureRows } from '../lib/history/build-sets.ts'
 import { tempoOf, normalizeTempo, guideReps } from '../lib/tempo.js'
 import { usesBands, setBandsOf, toggleSetBand, bandsOf } from '../lib/bands.js'
 import { BandChips } from '../components/Bands.jsx'
@@ -463,7 +464,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   // Zero added weight must stay editable: a bodyweight set can become weighted
   // later, or return to zero without losing its load control (issue #460).
   const cfg = { ...(entry.target || {}), id: entry.id }
-  const failurePlanned = hasFailurePlan(cfg)
+  const toFailure = plannedFailureRows(entry.sets, cfg)
   // The tempo of the set up next (or of the last one, once all are done), and its guide.
   const tempoIdx = (() => { const k = entry.sets.findIndex(x => !x.done && !isWarmupRow(x)); return k >= 0 ? k : entry.sets.length - 1 })()
   const tempoNow = mode === 'reps' && tempoIdx >= 0 ? tempoOf(entry.target, entry.sets[tempoIdx]) : null
@@ -984,8 +985,8 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   const failMark = s => isFailureSet(s) ? <span className="failmark" aria-hidden="true">{t('F')}</span> : null
   // The set's colour tag: its shape in its colour, beside the number; said with the number.
   const tagMark = s => { const tag = setTagOf(s); return tag ? <span className="settag" style={{ '--tag': tag.color }} aria-hidden="true">{tag.shape}</span> : null }
-  const targetLine = s => {
-    const aim = cfg.rirTarget || failurePlanned ? setTargetOf(cfg, s, isFailureSet(s)) : null
+  const targetLine = (s, i) => {
+    const aim = setTargetOf(cfg, s, toFailure.has(i))
     return aim && <div className={'settarget' + (aim.kind === 'failure' ? ' fail' : '')}>{aim.kind === 'failure' ? t('Target: failure') : t('Target: RIR {0}', aim.n)}</div>
   }
   const failSay = (s, label) => { const tag = setTagOf(s); const l = isFailureSet(s) ? label + ', ' + t('Taken to failure') : label; return tag ? l + ', ' + setTagName(tag.id) : l }
@@ -1160,8 +1161,8 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
               <Icon name="swap" /><span>{t('Psst: swipe a set. Left deletes, right copies.')}</span><Icon name="xmark" />
             </button>
           </div>}
-          {/* What the plan asks of this set (lib/rir-target.ts); only where the plan names an RIR. */}
-          {!pairTail && !cardio && targetLine(s)}
+          {/* What the plan asks of this set (lib/rir-target.ts); nothing where the plan names no effort. */}
+          {!pairTail && !cardio && targetLine(s, i)}
           {loadLine(String(i))}
           {/* The bands this set is done with (lib/bands.js, Reddit): "15 × Red + Yellow". */}
           {/* Per-side sets too (TestFlight 11-08): one band choice for the pair, both sides use it. */}

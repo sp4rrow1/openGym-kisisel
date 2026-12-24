@@ -5,7 +5,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { todayISO } from './format.ts'
 
-const h = vi.hoisted(() => ({ dir: [], listed: [], files: new Map(), plugin: null, calls: [], picked: null, held: true, refuse: false }))
+const h = vi.hoisted(() => ({ dir: [], listed: [], files: new Map(), plugin: null, calls: [], picked: null, held: true, refuse: false, gate: null }))
 
 vi.mock('@capacitor/filesystem', () => ({
   Directory: { Data: 'DATA', Documents: 'DOCUMENTS', Cache: 'CACHE' },
@@ -28,7 +28,7 @@ vi.mock('@capacitor/core', () => ({
     return {
       pick: call('pick', () => h.picked || {}),
       check: call('check', () => ({ ok: h.held })),
-      write: call('write', () => { if (h.refuse) throw new Error('could not write to the backup folder'); return { ok: true } }),
+      write: call('write', async () => { await h.gate; if (h.refuse) throw new Error('could not write to the backup folder'); return { ok: true } }),
       prune: call('prune', () => ({ deleted: 0 })),
       list: call('list', () => ({ files: h.listed })),
       read: call('read', ({ name }) => ({ data: 'from-folder:' + name })),
@@ -48,7 +48,7 @@ const SYNC = 'content://com.android.externalstorage.documents/tree/primary%3ASyn
 beforeEach(() => {
   h.files.clear(); h.calls.length = 0
   h.dir = []; h.listed = []
-  h.picked = null; h.held = true; h.refuse = false
+  h.picked = null; h.held = true; h.refuse = false; h.gate = null
   _resetBackupFolder()
 })
 
@@ -99,7 +99,7 @@ describe('writing into the chosen folder', () => {
 
   it('writes today\'s copy there and prunes there to the same fourteen, nothing in Documents', async () => {
     await writeAutoBackup({ n: 2 })
-    expect(methods()).toEqual(['check', 'write', 'prune'])
+    expect(methods()).toEqual(['check', 'list', 'write', 'prune'])
     const write = h.calls.find(c => c[0] === 'write')[1]
     expect(write).toMatchObject({ uri: SYNC, name: today })
     expect(JSON.parse(write.data)).toEqual({ n: 2 })
@@ -156,7 +156,7 @@ describe('on iPhone (a bookmark address from Files)', () => {
     expect(await chooseBackupFolder()).toEqual({ uri: ICLOUD, label: 'openGym backups' })
     h.calls.length = 0
     await writeAutoBackup({ n: 5 })
-    expect(methods()).toEqual(['check', 'write', 'prune'])
+    expect(methods()).toEqual(['check', 'list', 'write', 'prune'])
     expect(h.calls.find(c => c[0] === 'write')[1]).toMatchObject({ uri: ICLOUD, name: today })
     expect([...h.files.keys()].some(k => k.startsWith('DOCUMENTS/'))).toBe(false)
   })
@@ -215,5 +215,39 @@ describe('restoring from the folder', () => {
   it('refuses a name that is not a plain dated backup', async () => {
     await expect(readFolderBackup('../secret.json')).rejects.toThrow('not a backup file name')
     await expect(readFolderBackup('opengym-backup-2026-01-02.json/../../x')).rejects.toThrow()
+  })
+})
+
+describe('a copy already in the folder from before this install', () => {
+  const second = today.replace('.json', '-2.json')
+  const written = () => h.calls.filter(c => c[0] === 'write').map(c => c[1].name)
+  beforeEach(async () => { h.picked = { uri: SYNC, label: 'Sync' }; await chooseBackupFolder() })
+
+  it('is never written over: the copies go under the next name, also after a restart', async () => {
+    h.listed = [{ name: today, size: 9 }]
+    await writeAutoBackup({ n: 1 })
+    h.listed = [{ name: second, size: 1 }, { name: today, size: 9 }]
+    _resetBackupFolder()
+    await writeAutoBackup({ n: 2 })
+    expect(written()).toEqual([second, second])
+  })
+
+  it('a folder that cannot be listed gets the plain name', async () => {
+    h.listed = null
+    await writeAutoBackup({ n: 1 })
+    expect(written()).toEqual([today])
+  })
+
+  it('a failed write does not undo a folder chosen meanwhile', async () => {
+    h.refuse = true
+    let fail
+    h.gate = new Promise(done => { fail = done })
+    const writing = writeAutoBackup({ n: 1 })
+    await vi.waitFor(() => expect(written()).toHaveLength(1))
+    h.picked = { uri: SYNC + '2', label: 'Other' }
+    await chooseBackupFolder()
+    fail()
+    await writing
+    expect(await backupFolder()).toMatchObject({ uri: SYNC + '2', label: 'Other' })
   })
 })

@@ -449,7 +449,8 @@ async function pruneAutoBackups({ Filesystem, Directory }, written) {
     .filter(n => AUTO_BACKUP_NAME.test(n || '') && n !== written)
     // Newest first by the date in the name, which a sync app or a copy cannot disturb the way
     // it can a modification time.
-    .sort().reverse()
+    // Without .json: '-2', the later copy of a day, would sort under the plain name.
+    .sort((a, b) => (a.slice(0, -5) < b.slice(0, -5) ? 1 : -1))
   for (const n of older.slice(AUTO_BACKUP_KEEP - 1)) {
     try { await Filesystem.deleteFile({ path: `${AUTO_BACKUP_DIR}/${n}`, directory: Directory.Documents }) } catch (e) { /* one stuck file does not stop the rest */ }
   }
@@ -460,7 +461,8 @@ async function pruneAutoBackups({ Filesystem, Directory }, written) {
    the same five calls, plus list and read on the iPhone), since @capacitor/filesystem cannot write into a picked folder. The choice is a fact of this phone, kept in its own private file
    and never in S: S syncs and exports, and a content:// or bookmark: address means nothing anywhere else.
 
-   { uri, label }       the chosen folder, and its name as the picker showed it
+   { uri, label }       the chosen folder, and its name as the picker showed it; with the day and
+                        the name of the last copy this install wrote there ({ day, name })
    { lost, lostLabel }  the folder stopped accepting copies; they go to Documents/openGym again
    {}                   the default, Documents/openGym */
 export const BACKUP_FOLDER_FILE = 'opengym-backup-folder.json'
@@ -521,22 +523,35 @@ async function releaseFolder(uri) {
   try { await loadFolderPlugin(); await folderPlugin.release({ uri }) } catch (e) { /* already gone */ }
 }
 
+// The day's name for the first copy this install writes there. A reinstalled app starts empty, and
+// today's file in the folder can be the full copy from before: that one is left alone and the new
+// copy goes under the day's next name. Only the iPhone plugin can list; Android keeps the plain name.
+async function freeName(uri, day) {
+  const nameOf = suffix => `opengym-backup-${day}${suffix}.json`
+  let taken
+  try { taken = new Set(((await folderPlugin.list({ uri })).files || []).map(f => f?.name)) } catch (e) { return nameOf('') }
+  return ['', '-2', '-3', '-4', '-5', '-6', '-7', '-8', '-9'].map(nameOf).find(n => !taken.has(n)) || nameOf('-9')
+}
+
 // True when today's copy is in the chosen folder. False with no folder chosen, and after a
 // failure, which is recorded so Settings can say the copies went to the default folder.
 async function writeToChosenFolder(state, day) {
   const folder = await backupFolder()
   if (!folder.uri) return false
-  const name = `opengym-backup-${day}.json`
+  let name
   try {
     await loadFolderPlugin()
     const { ok } = await folderPlugin.check({ uri: folder.uri })
     if (!ok) throw new Error('permission lost')
+    name = folder.day === day && folder.name ? folder.name : await freeName(folder.uri, day)
     await folderPlugin.write({ uri: folder.uri, name, data: JSON.stringify(state) })
   } catch (e) {
+    if ((await backupFolder()).uri !== folder.uri) return false   // another folder was chosen meanwhile: that choice stands
     await setFolderState({ lost: true, lostLabel: folder.label || null })
     await releaseFolder(folder.uri)
     return false
   }
+  if (folder.name !== name && (await backupFolder()).uri === folder.uri) await setFolderState({ ...folder, day, name })
   // Pruning waits for a successful write, and only ever touches the app's own dated names.
   try { await folderPlugin.prune({ uri: folder.uri, keep: AUTO_BACKUP_KEEP, pattern: AUTO_BACKUP_NAME.source, written: name }) } catch (e) { /* housekeeping */ }
   return true

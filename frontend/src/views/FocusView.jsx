@@ -1,6 +1,7 @@
 import { TempoTag, tempoGuideSheet, RepHoldTag, repHoldGuideSheet } from '../components/Tempo.jsx'
 import { repHoldOf } from '../lib/rep-hold.ts'
 import { setTargetOf } from '../lib/rir-target.ts'
+import { plannedFailureRows } from '../lib/history/build-sets.ts'
 import { tempoOf, guideReps } from '../lib/tempo.js'
 import { useEffect, useState } from 'react'
 import { useStore } from '../store/useStore.js'
@@ -346,7 +347,7 @@ export default function FocusView({
           {mode === 'reps' && <TempoTag tempo={tempoOf(entry.target, set)} onClick={() => tempoGuideSheet({ tempo: tempoOf(entry.target, set), reps: guideReps(set, entry.target), name: exerciseNameText(ex) })} />}
           {mode === 'reps' && <RepHoldTag hold={repHoldOf(entry.target, set)} onClick={() => repHoldGuideSheet({ hold: repHoldOf(entry.target, set), reps: guideReps(set, entry.target), name: exerciseNameText(ex) })} />}
           {set && mode !== 'cardio' && (() => {
-            const aim = setTargetOf(entry.target, set, isFailureSet(set))
+            const aim = setTargetOf(entry.target, set, plannedFailureRows(sets, { ...(entry.target || {}), id: entry.id }).has(setIdx))
             return aim && <span className="tag acc nocap"><Icon name="gauge" />{aim.kind === 'failure' ? t('Target: failure') : t('Target: RIR {0}', aim.n)}</span>
           })()}
           {(ex.tg || ex.bp) && <span className="tag">{capFirst(t(ex.tg || ex.bp))}</span>}

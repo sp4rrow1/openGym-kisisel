@@ -8,21 +8,25 @@ describe('week goals', () => {
   })
 
   it('counts goals with Monday and Sunday week starts', () => {
-    const routines = [{ id: 'a', weekGoal: 2, ex: [{}] }]
+    const routines = [{ id: 'a', weekGoal: 2, ex: [{ id: 'x' }] }]
     const workouts = [
-      { d: '2026-06-07', routineId: 'a' },
-      { d: '2026-06-08', routineIds: ['a'] },
+      { d: '2026-06-07', routineId: 'a', entries: [{ id: 'x' }] },
+      { d: '2026-06-08', routineIds: ['a'], entries: [{ id: 'x', rid: 'a' }] },
     ]
     expect(weekGoals({ routines, workouts, weekStart: 1 }, '2026-06-08')[0].done).toBe(1)
     expect(weekGoals({ routines, workouts, weekStart: 0 }, '2026-06-08')[0].done).toBe(2)
   })
 
   it('counts combined sessions only for performed routines', () => {
-    expect(routineDoneIn({ routineIds: ['a', 'b'], entries: [{ rid: 'a' }] }, 'a')).toBe(true)
-    expect(routineDoneIn({ routineIds: ['a', 'b'], entries: [{ rid: 'a' }] }, 'b')).toBe(false)
-    expect(routineDoneIn({ routineIds: ['a', 'b'] }, 'b')).toBe(true)
-    expect(routineDoneIn({ routineId: 'a' }, 'a')).toBe(true)
-    expect(routineDoneIn({ routineId: 'a' }, 'b')).toBe(false)
+    const a = { id: 'a', ex: [{ id: 'x' }] }, b = { id: 'b', ex: [{ id: 'y' }] }
+    const both = { routineIds: ['a', 'b'], entries: [{ id: 'x', rid: 'a' }] }
+    expect(routineDoneIn(both, a)).toBe(true)
+    expect(routineDoneIn(both, b)).toBe(false)
+    // a swapped exercise keeps its routine; one added by hand names none
+    expect(routineDoneIn({ routineIds: ['a'], entries: [{ id: 'z', rid: 'a' }] }, a)).toBe(true)
+    expect(routineDoneIn({ routineIds: ['a'], entries: [{ id: 'z' }] }, a)).toBe(false)
+    expect(routineDoneIn({ routineId: 'a', entries: [{ id: 'x' }] }, a)).toBe(true)
+    expect(routineDoneIn({ routineId: 'a', entries: [{ id: 'x' }] }, b)).toBe(false)
   })
 
   it('handles goal tap branches', () => {

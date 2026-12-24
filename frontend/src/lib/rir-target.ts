@@ -1,6 +1,6 @@
 // The effort a set is planned at: `rirTarget` on a routine slot, whole reps (1 to 5) to leave in the
-// tank on every work set not planned to failure. Failure stays where it was (lib/failure-selection.ts
-// and the row's own mark), so the two never disagree. It is the plan only: what you log is `rir` on
+// tank on every work set not planned to failure. Failure stays where it was
+// (lib/failure-selection.ts), so the two never disagree. It is the plan only: what you log is `rir` on
 // the row, and nothing here writes it. Absent means no target, and the slot keeps its shape.
 import { isWarmupRow } from './workout-model.ts'
 
@@ -19,7 +19,8 @@ export function rirTargetOf(cfg: RirCfg | null | undefined): number {
   return cleanRirTarget(cfg?.rirTarget)
 }
 
-/** What a row is aimed at: failure when it is marked so, else the slot's RIR, else null. */
+/** What a row is aimed at: failure when the plan says so (history/build-sets.ts plannedFailureRows,
+ *  never the row's own mark, which is what was logged), else the slot's RIR, else null. */
 export function setTargetOf(cfg: RirCfg | null | undefined, row: unknown, failure: boolean): { kind: 'failure' } | { kind: 'rir'; n: number } | null {
   if (isWarmupRow(row)) return null
   if (cfg?.mode === 'cardio') return null

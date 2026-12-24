@@ -18,7 +18,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true
 describe('WeekGoals', () => {
   let root
   let el
-  const S = { routines: [{ id: 'core', name: 'Core', emoji: 'body', ex: [{}], weekGoal: 2 }], workouts: [] }
+  const S = { routines: [{ id: 'core', name: 'Core', emoji: 'body', ex: [{ id: 'x' }], weekGoal: 2 }], workouts: [] }
 
   beforeEach(() => {
     el = document.createElement('div')
@@ -68,7 +68,7 @@ describe('WeekGoals', () => {
   })
 
   it('shows Done when reached', () => {
-    const w = { d: todayISO(), routineId: 'core' }
+    const w = { d: todayISO(), routineId: 'core', entries: [{ id: 'x' }] }
     render({ S: { ...S, workouts: [w, w] } })
     expect(el.textContent).toContain('2 of 2 this week')
     expect(el.textContent).toContain('Done')

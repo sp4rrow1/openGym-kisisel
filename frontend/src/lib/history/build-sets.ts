@@ -243,7 +243,14 @@ export function applyIntensifierPlan(sets: SetRow[], cfg: ExerciseCfg | null | u
  * every way of building an exercise's rows ends with, so none of them can forget it.
  */
 export function applyFailurePlan(sets: SetRow[], cfg: ExerciseCfg | null | undefined): SetRow[] {
-  if (!cfg || !hasFailurePlan(cfg) || modeOf(cfg) === 'cardio') return sets
+  const marked = plannedFailureRows(sets, cfg)
+  if (!marked.size) return sets
+  return sets.map((s, i) => (marked.has(i) && !s.done ? { ...s, failure: true } : s))
+}
+
+/** The indexes of the rows the plan takes to failure, whatever has been marked or logged since. */
+export function plannedFailureRows(sets: SetRow[], cfg: ExerciseCfg | null | undefined): Set<number> {
+  if (!cfg || !hasFailurePlan(cfg) || modeOf(cfg) === 'cardio') return new Set()
   // A set is a work row, or a timed per-side hold's L row and R row together: both halves are the set.
   const groups: number[][] = []
   for (let i = 0; i < sets.length; i++) {
@@ -251,9 +258,7 @@ export function applyFailurePlan(sets: SetRow[], cfg: ExerciseCfg | null | undef
     const pair = sets[i]?.side === 'L' && sets[i + 1]?.side === 'R' && !isWarmupRow(sets[i + 1])
     groups.push(pair ? [i, ++i] : [i])
   }
-  const marked = new Set(groups.filter((_, n) => failureSetSelected(cfg, n, groups.length)).flat())
-  if (!marked.size) return sets
-  return sets.map((s, i) => (marked.has(i) && !s.done ? { ...s, failure: true } : s))
+  return new Set(groups.filter((_, n) => failureSetSelected(cfg, n, groups.length)).flat())
 }
 
 function shapeRows(sets: SetRow[], cfg: ExerciseCfg | null | undefined, grid?: DropGrid): SetRow[] {

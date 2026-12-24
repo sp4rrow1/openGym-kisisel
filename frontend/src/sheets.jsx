@@ -4602,14 +4602,16 @@ function beginBackfill({ iso, time, durationMin, routineIds, replaceId }) {
 export function addRoutineToActive(id) {
   const st = S()
   const r = st.routines.find(x => x.id === id)
-  if (!st.active || !r?.ex?.length || [].concat(st.active.routineIds || []).includes(id)) return
+  // (a session saved by an older version names its one routine as `routineId`)
+  const ridsOf = a => [].concat(a.routineIds ?? a.routineId ?? [])
+  if (!st.active || !r?.ex?.length || ridsOf(st.active).includes(id)) return
   const entries = buildSessionEntries(sessionHistory(st), r).map(e => ({ ...e, rid: r.id }))
   update(s => {
     if (!s.active) return
     // A session kept out of progression as a whole (the header ⋮) keeps the routine's
     // exercises out too, the same as an exercise added on its own.
     s.active.entries.push(...entries.map(e => joinSessionNoProg(s.active, e)))
-    s.active.routineIds = [...[].concat(s.active.routineIds || []), r.id]
+    s.active.routineIds = [...ridsOf(s.active), r.id]
     if (!s.active.customName) {
       s.active.name = deriveSessionName(s.active.routineIds.map(rid => s.routines.find(x => x.id === rid)?.name).filter(Boolean))
     }
