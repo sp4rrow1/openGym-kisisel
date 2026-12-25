@@ -18,7 +18,30 @@ import WidgetKit
 
 /// The App Group the app, the widget extension and the asset pack downloader share.
 enum OpenGymGroup {
-    static let id = "group.ch.opengym.app"
+    static let base = "group.ch.opengym.app"
+    /// The group this copy is really signed with. Sideloading tools register the group under a
+    /// name of their own (a team id at the end), so it is read from the profile inside the bundle;
+    /// a build without a profile, or one with the plain group, keeps the name above.
+    static let id: String = {
+        guard let url = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
+              let data = try? Data(contentsOf: url) else { return base }
+        return pick(from: groups(inProfile: data))
+    }()
+
+    /// The profile is a signed envelope around a plain property list.
+    static func groups(inProfile data: Data) -> [String] {
+        guard let from = data.range(of: Data("<?xml".utf8)),
+              let to = data.range(of: Data("</plist>".utf8), in: from.lowerBound..<data.endIndex),
+              let plist = try? PropertyListSerialization.propertyList(from: data.subdata(in: from.lowerBound..<to.upperBound), options: [], format: nil) as? [String: Any],
+              let rights = plist["Entitlements"] as? [String: Any] else { return [] }
+        return rights["com.apple.security.application-groups"] as? [String] ?? []
+    }
+
+    static func pick(from groups: [String]) -> String {
+        if groups.contains(base) { return base }
+        return groups.first { $0.hasPrefix(base) } ?? groups.first { $0.contains("ch.opengym.app") } ?? groups.first ?? base
+    }
+
     static var defaults: UserDefaults { UserDefaults(suiteName: id) ?? .standard }
     static var container: URL? { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: id) }
 }

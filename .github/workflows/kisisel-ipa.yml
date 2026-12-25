@@ -1,6 +1,10 @@
-# Kişisel iPhone paketi: imzasız IPA. Yalnızca elle başlatılır.
-# Ücretsiz Apple hesabı için sade: saat uygulaması, widget, Garmin ve animasyon indirici eklenmez.
-# İmza, kullanıcının bilgisayarında Sideloadly veya AltStore ile atılır; burada hesap bilgisi yoktur.
+# Kişisel iPhone paketi. Yalnızca elle başlatılır, iki IPA üretir:
+#   openGym-tam.ipa   widget, kilit ekranı sayacı ve Apple Sağlık ile (iki App ID kullanır)
+#   openGym-sade.ipa  aynı uygulama, eklentisiz; tam paket kurulmazsa bu denenir
+# Ücretsiz Apple hesabının vermediği haklar (NFC, push, ilişkili alan adı) istenmez. Saat uygulaması,
+# Garmin ve animasyon indirici eklenmez.
+# Buradaki imza anahtarsızdır (ad-hoc): yalnızca Sideloadly ya da AltStore'a hangi hakların
+# isteneceğini söyler. Gerçek imza kullanıcının bilgisayarında atılır; burada hesap bilgisi yoktur.
 name: Kisisel IPA
 
 on: workflow_dispatch
@@ -24,6 +28,9 @@ jobs:
       - name: Telefon derlemesi
         run: for i in 1 2 3; do npm run build:mobile && break; [ "$i" = 3 ] && exit 1; sleep 30; done
         working-directory: frontend
+      - name: Widget ve kilit ekrani sayaci
+        run: ruby ios/ci/add-widgets.rb
+        working-directory: frontend
       - name: Imzasiz arsiv
         working-directory: frontend/ios/App
         run: |
@@ -33,15 +40,33 @@ jobs:
             -destination 'generic/platform=iOS' -archivePath build/App.xcarchive \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive \
             | tee build/archive.log | grep -E "error:|BUILD|ARCHIVE" || true
-          test -d build/App.xcarchive/Products/Applications/App.app
-          mkdir build/Payload
-          cp -R build/App.xcarchive/Products/Applications/App.app build/Payload/
-          test -f build/Payload/App.app/public/index.html
-          cp "$GITHUB_WORKSPACE/NOTICE.md" build/Payload/App.app/
-          cd build && zip -qry openGym-kisisel.ipa Payload && ls -la openGym-kisisel.ipa
+          APP=build/App.xcarchive/Products/Applications/App.app
+          test -f "$APP/public/index.html"
+          test -f "$APP/PlugIns/OpenGymWidgets.appex/Info.plist"
+          cp "$GITHUB_WORKSPACE/NOTICE.md" "$APP/"
+          mkdir -p build/sade/Payload build/tam/Payload
+          cp -R "$APP" build/sade/Payload/
+          rm -rf build/sade/Payload/App.app/PlugIns
+          cp -R "$APP" build/tam/Payload/
+      - name: Istenen haklar
+        working-directory: frontend/ios/App/build/tam/Payload/App.app
+        run: |
+          CI="$GITHUB_WORKSPACE/frontend/ios/ci/kisisel"
+          for f in Frameworks/*; do [ -e "$f" ] && codesign -f -s - "$f"; done
+          codesign -f -s - --entitlements "$CI/widget.entitlements" PlugIns/OpenGymWidgets.appex
+          codesign -f -s - --entitlements "$CI/app.entitlements" .
+          codesign --verify --deep --strict .
+          codesign -d --entitlements - --xml . | grep -q healthkit
+          codesign -d --entitlements - --xml PlugIns/OpenGymWidgets.appex | grep -q group.ch.opengym.app
+      - name: Paketle
+        working-directory: frontend/ios/App/build
+        run: |
+          (cd tam && zip -qry ../openGym-tam.ipa Payload)
+          (cd sade && zip -qry ../openGym-sade.ipa Payload)
+          ls -la *.ipa
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: openGym-kisisel-ipa
-          path: frontend/ios/App/build/openGym-kisisel.ipa
+          path: frontend/ios/App/build/openGym-*.ipa
           retention-days: 3
           compression-level: 0
