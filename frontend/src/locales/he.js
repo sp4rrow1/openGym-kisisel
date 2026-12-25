@@ -1,5 +1,16 @@
 // Hebrew UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "נשארו לך לפחות עוד שתי חזרות ברזרבה. הוסף {0} {1} וחזור ל-{2} חזרות.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "נשארו לך לפחות עוד שתי חזרות ברזרבה. הורד {0} {1} מהעזרה וחזור ל-{2} חזרות.",
+  "Repeat the same weight once more and aim for RIR {0}.": "חזור על אותו משקל פעם נוספת וכוון ל-RIR {0}.",
+  "Starting weights": "משקלי התחלה",
+  "Leave a weight blank to set it later.": "השאר משקל ריק כדי להגדיר אותו מאוחר יותר.",
+  "Enter a weight above zero.": "הזן משקל גבוה מאפס.",
+  "Log RIR for each set": "תעד RIR בכל סט",
+  "Weight suggestions can only use RIR if you log it.": "המלצות למשקל יכולות להשתמש ב-RIR רק אם מתעדים אותו.",
+  "Saved a starting weight for {0} exercise.": "נשמר משקל התחלה עבור תרגיל {0}.",
+  "Saved starting weights for {0} exercises.": "נשמרו משקלי התחלה עבור {0} תרגילים.",
+  "RIR logging is on.": "תיעוד RIR פעיל.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "נוצר על ידי מישהו מהקהילה, לא על ידי מאמן. התאמנו בגבולות היכולת שלכם.",
   // --- Home: change today's plan in rotation mode (#1974) ---

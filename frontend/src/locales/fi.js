@@ -1,5 +1,16 @@
 // Finnish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "Sinulle jäi vähintään kaksi toistoa varastoon. Lisää {0} {1} ja palaa {2} toistoon.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "Sinulle jäi vähintään kaksi toistoa varastoon. Vähennä {0} {1} avustusta ja palaa {2} toistoon.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Toista sama paino vielä kerran, tavoitteena RIR {0}.",
+  "Starting weights": "Aloituspainot",
+  "Leave a weight blank to set it later.": "Jätä paino tyhjäksi, jos haluat asettaa sen myöhemmin.",
+  "Enter a weight above zero.": "Syötä nollaa suurempi paino.",
+  "Log RIR for each set": "Kirjaa RIR jokaiselle sarjalle",
+  "Weight suggestions can only use RIR if you log it.": "Painoehdotukset voivat käyttää RIR:ää vain, jos kirjaat sen.",
+  "Saved a starting weight for {0} exercise.": "Aloituspaino tallennettu {0} liikkeelle.",
+  "Saved starting weights for {0} exercises.": "Aloituspainot tallennettu {0} liikkeelle.",
+  "RIR logging is on.": "RIR-kirjaus on päällä.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Tämän on tehnyt joku yhteisöstä, ei valmentaja. Treenaa omissa rajoissasi.",
   // --- Home: change today's plan in rotation mode (#1974) ---

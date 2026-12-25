@@ -2,6 +2,17 @@
 export const metadata = { description: 'Diario personale di allenamento e peso corporeo' }
 
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "Avevi almeno due ripetizioni extra in riserva. Aggiungi {0} {1} e torna a {2} ripetizioni.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "Avevi almeno due ripetizioni extra in riserva. Usa {0} {1} in meno di aiuto e torna a {2} ripetizioni.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Ripeti lo stesso peso ancora una volta e punta a RIR {0}.",
+  "Starting weights": "Pesi iniziali",
+  "Leave a weight blank to set it later.": "Lascia vuoto un peso per impostarlo più tardi.",
+  "Enter a weight above zero.": "Inserisci un peso maggiore di zero.",
+  "Log RIR for each set": "Registra il RIR per ogni serie",
+  "Weight suggestions can only use RIR if you log it.": "I suggerimenti di peso possono usare il RIR solo se lo registri.",
+  "Saved a starting weight for {0} exercise.": "Salvato il peso iniziale per {0} esercizio.",
+  "Saved starting weights for {0} exercises.": "Salvati i pesi iniziali per {0} esercizi.",
+  "RIR logging is on.": "La registrazione del RIR è attiva.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Creato da qualcuno della community, non da un coach. Allenati entro i tuoi limiti.",
   // --- Home: change today's plan in rotation mode (#1974) ---

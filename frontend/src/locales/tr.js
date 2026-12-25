@@ -1,5 +1,16 @@
 // Turkish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "Hedefe göre en az iki tekrar daha yapabilirdin. Ağırlığı {0} {1} artırıp {2} tekrara dön.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "Hedefe göre en az iki tekrar daha yapabilirdin. Desteği {0} {1} azaltıp {2} tekrara dön.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Aynı ağırlıkla bir kez daha dene. Hedefin RIR {0}.",
+  "Starting weights": "Başlangıç ağırlıkları",
+  "Leave a weight blank to set it later.": "Daha sonra belirlemek istediğin ağırlıkları boş bırak.",
+  "Enter a weight above zero.": "Sıfırdan büyük bir ağırlık gir.",
+  "Log RIR for each set": "Her set için RIR kaydet",
+  "Weight suggestions can only use RIR if you log it.": "Ağırlık önerilerinde RIR değerinin hesaba katılması için her sette kaç tekrar daha yapabileceğini kaydet.",
+  "Saved a starting weight for {0} exercise.": "{0} egzersiz için başlangıç ağırlığı kaydedildi.",
+  "Saved starting weights for {0} exercises.": "{0} egzersiz için başlangıç ağırlıkları kaydedildi.",
+  "RIR logging is on.": "RIR kaydı açıldı.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Bir koç değil, topluluktan biri hazırladı. Sınırlarını zorlamadan antrenman yap.",
   // --- Home: change today's plan in rotation mode (#1974) ---

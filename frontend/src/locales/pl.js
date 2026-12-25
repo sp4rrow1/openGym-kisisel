@@ -1,5 +1,16 @@
 // Polish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "Miałeś jeszcze co najmniej dwa powtórzenia w zapasie. Dodaj {0} {1} i wróć do {2} powtórzeń.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "Miałeś jeszcze co najmniej dwa powtórzenia w zapasie. Zmniejsz pomoc o {0} {1} i wróć do {2} powtórzeń.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Powtórz ten sam ciężar jeszcze raz i celuj w RIR {0}.",
+  "Starting weights": "Ciężary początkowe",
+  "Leave a weight blank to set it later.": "Zostaw puste pole, żeby ustawić ciężar później.",
+  "Enter a weight above zero.": "Wpisz ciężar większy od zera.",
+  "Log RIR for each set": "Zapisuj RIR w każdej serii",
+  "Weight suggestions can only use RIR if you log it.": "Sugestie ciężaru użyją RIR tylko wtedy, gdy je zapisujesz.",
+  "Saved a starting weight for {0} exercise.": "Zapisano ciężar początkowy dla {0} ćwiczenia.",
+  "Saved starting weights for {0} exercises.": { one: 'Zapisano ciężar początkowy dla {0} ćwiczenia.', few: 'Zapisano ciężary początkowe dla {0} ćwiczeń.', many: 'Zapisano ciężary początkowe dla {0} ćwiczeń.', other: 'Zapisano ciężary początkowe dla {0} ćwiczeń.' },
+  "RIR logging is on.": "Zapisywanie RIR jest włączone.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Zrobione przez kogoś ze społeczności, nie przez trenera. Trenuj w granicach swoich możliwości.",
   // --- Home: change today's plan in rotation mode (#1974) ---

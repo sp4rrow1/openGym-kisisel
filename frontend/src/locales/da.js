@@ -1,6 +1,17 @@
 // Danish UI strings. Keys are the English source strings (see lib/i18n.js).
 // Started by @jonasdkgit (#1039); the strings the app learnt since were filled in by the maintainer.
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "Du havde mindst to ekstra reps i reserve. Læg {0} {1} på, og gå tilbage til {2} reps.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "Du havde mindst to ekstra reps i reserve. Brug {0} {1} mindre hjælp, og gå tilbage til {2} reps.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Gentag samme vægt en gang til, og sigt efter RIR {0}.",
+  "Starting weights": "Startvægte",
+  "Leave a weight blank to set it later.": "Lad en vægt stå tom for at angive den senere.",
+  "Enter a weight above zero.": "Indtast en vægt over nul.",
+  "Log RIR for each set": "Log RIR for hvert sæt",
+  "Weight suggestions can only use RIR if you log it.": "Vægtforslag kan kun bruge RIR, hvis du logger det.",
+  "Saved a starting weight for {0} exercise.": "Gemte en startvægt for {0} øvelse.",
+  "Saved starting weights for {0} exercises.": "Gemte startvægte for {0} øvelser.",
+  "RIR logging is on.": "RIR-logning er slået til.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Lavet af en fra fællesskabet, ikke af en træner. Træn inden for dine grænser.",
   // --- Home: change today's plan in rotation mode (#1974) ---

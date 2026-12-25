@@ -4,6 +4,17 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "Você ainda tinha pelo menos duas repetições na reserva. Aumente {0} {1} e volte para {2} repetições.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "Você ainda tinha pelo menos duas repetições na reserva. Use {0} {1} a menos de ajuda e volte para {2} repetições.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Repita o mesmo peso mais uma vez e busque RIR {0}.",
+  "Starting weights": "Pesos iniciais",
+  "Leave a weight blank to set it later.": "Deixe um peso em branco para definir depois.",
+  "Enter a weight above zero.": "Digite um peso maior que zero.",
+  "Log RIR for each set": "Registrar RIR em cada série",
+  "Weight suggestions can only use RIR if you log it.": "As sugestões de peso só podem usar o RIR se você registrar.",
+  "Saved a starting weight for {0} exercise.": "Peso inicial salvo para {0} exercício.",
+  "Saved starting weights for {0} exercises.": "Pesos iniciais salvos para {0} exercícios.",
+  "RIR logging is on.": "O registro de RIR está ativado.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Feito por alguém da comunidade, não por um treinador. Treine dentro dos seus limites.",
   // --- Home: change today's plan in rotation mode (#1974) ---

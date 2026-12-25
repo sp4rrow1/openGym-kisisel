@@ -1,5 +1,16 @@
 // Arabic UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "كان عندك على الأقل عدتان إضافيتان في الاحتياط. زد {0} {1} وارجع إلى {2} عدات.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "كان عندك على الأقل عدتان إضافيتان في الاحتياط. قلّل المساعدة بمقدار {0} {1} وارجع إلى {2} عدات.",
+  "Repeat the same weight once more and aim for RIR {0}.": "كرر نفس الوزن مرة أخرى واستهدف RIR {0}.",
+  "Starting weights": "أوزان البداية",
+  "Leave a weight blank to set it later.": "اترك الوزن فارغًا لضبطه لاحقًا.",
+  "Enter a weight above zero.": "أدخل وزنًا أكبر من صفر.",
+  "Log RIR for each set": "سجّل RIR لكل مجموعة",
+  "Weight suggestions can only use RIR if you log it.": "لا يمكن لاقتراحات الأوزان استخدام RIR إلا إذا سجلته.",
+  "Saved a starting weight for {0} exercise.": "تم حفظ وزن بداية لتمرين {0}.",
+  "Saved starting weights for {0} exercises.": "تم حفظ أوزان البداية لـ {0} تمارين.",
+  "RIR logging is on.": "تسجيل RIR مفعّل.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "صنعه شخص من المجتمع، وليس مدربًا. تمرّن في حدود قدرتك.",
   // --- Home: change today's plan in rotation mode (#1974) ---

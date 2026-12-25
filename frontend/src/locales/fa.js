@@ -1,5 +1,16 @@
 // Persian UI strings. Keys are the English source strings.
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "حداقل دو تکرار اضافه در ذخیره داشتی. {0} {1} اضافه کن و برگرد به {2} تکرار.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "حداقل دو تکرار اضافه در ذخیره داشتی. {0} {1} کمک کمتر بگیر و برگرد به {2} تکرار.",
+  "Repeat the same weight once more and aim for RIR {0}.": "همین وزنه را یک بار دیگر تکرار کن و هدف را روی RIR {0} بگذار.",
+  "Starting weights": "وزنه‌های شروع",
+  "Leave a weight blank to set it later.": "برای تنظیم بعدی، وزنه‌ای را خالی بگذار.",
+  "Enter a weight above zero.": "یک وزنه بیشتر از صفر وارد کن.",
+  "Log RIR for each set": "ثبت RIR برای هر ست",
+  "Weight suggestions can only use RIR if you log it.": "پیشنهاد وزنه فقط وقتی از RIR استفاده می‌کند که آن را ثبت کنی.",
+  "Saved a starting weight for {0} exercise.": "وزنه شروع برای {0} حرکت ذخیره شد.",
+  "Saved starting weights for {0} exercises.": "وزنه‌های شروع برای {0} حرکت ذخیره شد.",
+  "RIR logging is on.": "ثبت RIR روشن است.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "این را کسی از جامعه ساخته، نه یک مربی. در حد توانت تمرین کن.",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -1,5 +1,16 @@
 // Japanese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "まだ少なくとも2回は余裕があった。{0} {1} 増やして、{2} 回に戻そう。",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "まだ少なくとも2回は余裕があった。アシストを {0} {1} 減らして、{2} 回に戻そう。",
+  "Repeat the same weight once more and aim for RIR {0}.": "同じ重さでもう1回、RIR {0} を目指そう。",
+  "Starting weights": "開始重量",
+  "Leave a weight blank to set it later.": "あとで設定するなら空欄のままでOK。",
+  "Enter a weight above zero.": "0より大きい重量を入力して。",
+  "Log RIR for each set": "各セットのRIRを記録",
+  "Weight suggestions can only use RIR if you log it.": "RIRを記録しないと重量の提案には使えない。",
+  "Saved a starting weight for {0} exercise.": "{0}種目の開始重量を保存した。",
+  "Saved starting weights for {0} exercises.": "{0}種目の開始重量を保存した。",
+  "RIR logging is on.": "RIRの記録はオン。",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "コミュニティの誰かが作ったもので、コーチではありません。無理のない範囲でトレーニングしてください。",
   // --- Home: change today's plan in rotation mode (#1974) ---

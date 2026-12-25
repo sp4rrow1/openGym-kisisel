@@ -20,6 +20,8 @@ import { modeOf, repStep, rerampWarmups, isBw, isPerSide, entryExcluded, entryRo
 import { EXIDX, isAssisted, isLoadedEq, defaultIncrement } from './exercises.ts'
 import { isWarmupRow, isSideSet, syncSideAggregate, makeSideSet, isRestPauseSet } from './workout-model.ts'
 import { normalizeRepRange } from './rep-range.js'
+import { judgeRir } from './progression-rir.ts'
+import { rirTargetOf } from './rir-target.ts'
 import { nextRung } from './ladders.js'
 import { gymSplitView } from './gym-split.js'
 import { isPyramid } from './pyramid.js'
@@ -322,7 +324,7 @@ function loadOf(entry: Entry | null | undefined, sets: SetRow[]): number {
   return loaded.length ? Math.min(...loaded) : 0
 }
 
-export function readSession(entry: Entry | null | undefined, fallback?: ExerciseCfg | null): SessionRead {
+export function readSession(entry: Entry | null | undefined, fallback?: ExerciseCfg | null, assessRir = false): SessionRead {
   const target: ExerciseCfg = (entry && entry.target) || fallback || {}
   const mode = modeOf({ ...target, id: entry && entry.id })
   // Warm-up rows are prep, not the session: one filtered read beats guarding every consumer
@@ -377,6 +379,7 @@ export function readSession(entry: Entry | null | undefined, fallback?: Exercise
     const reps = rows.map(s => (s.done ? Math.max(0, (s.r || 0) - (act ? burstsOf(s) : 0)) : 0))
     return {
       mode, target, goal: act ? Math.max(1, Math.round(target.reps!) || 1) : asked, reps,
+      ...(assessRir ? judgeRir(rows, target, !!rows[0]?.done) : {}),
       weight: loadOf(entry, rows),
       count: reps.length,
       low: reps.length ? Math.min(...reps) : 0,
@@ -406,10 +409,12 @@ export function readSession(entry: Entry | null | undefined, fallback?: Exercise
     : pct ? k === 0 || !(topW > 0) || (Number(s.w) || 0) >= pctFloor(k)
       : !(top > 0) || k === 0 || (Number(s.w) || 0) >= backoffAt(top, k, step) - 0.05)
   const reps = sets.map((s, k) => (s.done && heavyEnough(s, k) ? (s.r || 0) : 0))
+  const effort = assessRir && entry?.target && mode === 'reps'
+    ? judgeRir(sets, target, enough && sets.every((s, k) => s.done && heavyEnough(s, k))) : {}
   if (pct) {
     const goal0 = rowGoals ? rowGoals[0] ?? 0 : (target.reps || 0)
     return {
-      mode, target, goal: goal0, reps,
+      mode, target, goal: goal0, reps, ...effort,
       weight: loadOf(entry, sets),
       count: reps.length,
       low: reps.length ? reps[0]! : 0,
@@ -418,7 +423,7 @@ export function readSession(entry: Entry | null | undefined, fallback?: Exercise
     }
   }
   return {
-    mode, target, goal, reps,
+    mode, target, goal, reps, ...effort,
     weight: loadOf(entry, sets),
     count: reps.length,                                   // the dimension bodyweight work grows (#33)
     low: reps.length ? Math.min(...reps) : 0,
@@ -438,15 +443,15 @@ export function readSession(entry: Entry | null | undefined, fallback?: Exercise
  * plan it was built from (`planned`), so the caller can tell a borrowed or outdated baseline.
  * "Last time means → Any workout" (#770) reads the whole history as one line, routine or not.
  */
-export function sessionsFor(S: State, exId: string | undefined, fallback?: ExerciseCfg | null, rid?: string | null): Session[] {
+export function sessionsFor(S: State, exId: string | undefined, fallback?: ExerciseCfg | null, rid?: string | null, assessRir = false): Session[] {
   if (rid && !lastAcrossRoutines(S)) {
-    const own = sessionsIn(S, exId, fallback, rid)
+    const own = sessionsIn(S, exId, fallback, rid, assessRir)
     if (own.length) return own
   }
-  return sessionsIn(S, exId, fallback, null)
+  return sessionsIn(S, exId, fallback, null, assessRir)
 }
 
-function sessionsIn(S: State, exId: string | undefined, fallback: ExerciseCfg | null | undefined, rid: string | null | undefined): Session[] {
+function sessionsIn(S: State, exId: string | undefined, fallback: ExerciseCfg | null | undefined, rid: string | null | undefined, assessRir: boolean): Session[] {
   const out: Session[] = []
   ;(S.workouts || []).forEach(w => {
     const entry = (w.entries || []).find(e => e && e.id === exId && (!rid || entryRoutineId(w, e) === rid))
@@ -459,7 +464,7 @@ function sessionsIn(S: State, exId: string | undefined, fallback: ExerciseCfg | 
     if (entryExcluded(w, entry)) return
     if (!entry.sets.some(s => s.done && !isWarmupRow(s))) return
     const slot = entryRoutineId(w, entry)
-    out.push({ d: w.d, ...(slot ? { rid: slot } : {}), ...(entry.planned ? { planned: entry.planned } : {}), ...readSession(entry, fallback) })
+    out.push({ d: w.d, ...(slot ? { rid: slot } : {}), ...(entry.planned ? { planned: entry.planned } : {}), ...readSession(entry, fallback, assessRir) })
   })
   return out
 }
@@ -642,7 +647,8 @@ export function nextPrescription(S: State, cfg: ExerciseCfg, routine?: Routine |
   // of the TM itself starts them again.
   if (isTmPolicy(policy) && mode === 'reps') return tmPrescription(S, cfg, policy, { inc, unit, owned, assisted })
 
-  const sessions = sessionsFor(S, cfg.id, cfg, routine?.id).filter(s => s.mode === mode)
+  const assessRir = policy === 'double' && mode === 'reps' && rirTargetOf(cfg) > 0
+  const sessions = sessionsFor(S, cfg.id, cfg, routine?.id, assessRir).filter(s => s.mode === mode)
   const last = sessions[sessions.length - 1]
   // Triple progression starts a cycle at the base sets and the bottom of the range, so its first
   // session does too; the weight is still the plan's.
@@ -948,20 +954,34 @@ export function nextPrescription(S: State, cfg: ExerciseCfg, routine?: Routine |
     // target can sit below the top of the range: the bottom stamped after a raise, or a count
     // from before the exercise moved to double progression. Hitting it is compliance with that
     // session, not "reached the top". Double progression must not add weight until every set
-    // actually reaches the top of the range (issue #278).
-    if (last.ok && last.low! >= top) {
-      if (topped(w)) return toppedOut(w, { reps: top })
+    // actually reaches the top of the range (issue #278), or every rated set had two reps more in
+    // reserve than planned and any set taken to failure still reached the top.
+    const atTop = last.ok && last.low! >= top
+    // Judged against the RIR it was trained at; once the plan aims elsewhere it says nothing.
+    const verdict = last.rirVerdict?.target === rirTargetOf(cfg) ? last.rirVerdict : undefined
+    const easy = verdict?.kind === 'easy' && last.low! >= bottom && last.low! < top
+      && (verdict.fail ?? top) >= top
+    if (atTop && topped(w)) return toppedOut(w, { reps: top })
+    if (atTop && verdict?.kind === 'hard') {
+      const prev = sessions.at(-2)
+      if (!(prev?.weight === w && prev.ok && prev.low! >= top && prev.rirVerdict?.kind === 'hard')) {
+        return { policy, kind: 'hold', weight: w, reps: top, why: ['Repeat the same weight once more and aim for RIR {0}.', verdict.target] }
+      }
+    }
+    if (atTop || (easy && !topped(w))) {
       const up = harder(w, inc)
       // Over owned bells the step is whatever the next one is: 9 → 11 is 2 kg, 18 → 19 is 1.
       const by = owned ? Math.round((up - w) * 100) / 100 : inc
-      return {
-        policy, kind: 'up', weight: up, reps: bottom,
-        why: assisted
+      const why: Why = easy
+        ? assisted
+          ? ['You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.', Math.round((w - up) * 1000) / 1000, unit, bottom]
+          : ['You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.', by, unit, bottom]
+        : assisted
           ? ['Top of the rep range in every set. {0} {1} less help, back to {2} reps.', inc, unit, bottom]
           : ['Top of the rep range in every set. {0} {1} more, back to {2} reps.', by, unit, bottom]
-      }
+      return { policy, kind: 'up', weight: up, reps: bottom, why }
     }
-    if (stalls >= deloadAt) {
+    if (!easy && stalls >= deloadAt) {
       const selected = epleyDeload()
       if (selected) return selected
       const dw = easier(w)

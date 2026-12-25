@@ -28,6 +28,8 @@ import { toScale, rirOf, EFFORT_PRESETS, effortColor } from './lib/effort.ts'
 import { beep, vibrate } from './lib/sound.js'
 import { t, tn, dateLocale, instrFor, instrTranslated, descFor, exerciseNameFor, exerciseNameClass, getLang, useLang } from './lib/i18n.js'
 import { nameIn, said } from './lib/a11y-name.js'
+import { startingWeightsSheet } from './components/StartingWeights.jsx'
+import { startingWeights } from './lib/starting-weights.ts'
 import { nav, closeThenNav, navToWorkout } from './lib/nav.js'
 import { buildStarterPlan, starterPlanDays, starterPlanOptions, AWAY_PLANS } from './lib/starter.js'
 import OwnExerciseMedia from './components/OwnExerciseMedia.jsx'
@@ -3636,22 +3638,24 @@ export function importPlanFile(f, onRead) {
   if (!f) return
   const rd = new FileReader()
   rd.onload = () => {
-    try { const bundle = parsePlan(rd.result, S().unit || 'kg'); onRead?.(); planImportSheet(bundle) }
+    try { const bundle = parsePlan(rd.result, S().unit || 'kg'); onRead?.(); planImportSheet(bundle, true) }
     // parsePlan's own refusal is written for people; anything else is not shown raw.
     catch (e) { toast(e?.code === 'not-plan' ? t('Import failed: {0}', e.message) : t('Couldn’t read that file.')) }
   }
   rd.readAsText(f)
 }
 
-export const planImportSheet = bundle => ui().openSheet(close => <PlanImport bundle={bundle} close={close} />)
+export const planImportSheet = (bundle, fromFile = false) => ui().openSheet(close => <PlanImport bundle={bundle} fromFile={fromFile} close={close} />)
 
-function PlanImport({ bundle, close }) {
+function PlanImport({ bundle, fromFile, close }) {
   const [schedule, setSchedule] = useState(false)
   const apply = () => {
-    update(s => mergePlan(s, bundle, { schedule, rename: true }))
+    let imported
+    update(s => { imported = mergePlan(s, bundle, { schedule, rename: true }).ids })
     close()
     toast(tn('Added {0} routine to your plan', 'Added {0} routines to your plan', bundle.routineCount))
     nav('/plan')
+    if (fromFile && startingWeights(S(), imported).available) startingWeightsSheet()
   }
   return <>
     <h3>{bundle.name ? t('Import “{0}”', bundle.name) : t('Import this plan')}</h3>

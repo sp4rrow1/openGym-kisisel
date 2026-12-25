@@ -143,6 +143,8 @@ export interface SessionRead {
   count?: number
   low?: number
   amrap?: number
+  /** Logged effort against the planned RIR (lib/progression-rir.ts); `fail`: fewest reps of the sets planned to failure. */
+  rirVerdict?: { kind: 'easy' | 'hard'; target: number; fail?: number }
 }
 
 /** A past session for an exercise (lib/progression.ts sessionsFor): its read, day and plan. */

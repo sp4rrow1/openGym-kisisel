@@ -1,5 +1,16 @@
 // Indonesian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "Kamu masih punya setidaknya dua repetisi cadangan. Tambah {0} {1} dan kembali ke {2} repetisi.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "Kamu masih punya setidaknya dua repetisi cadangan. Kurangi bantuan {0} {1} dan kembali ke {2} repetisi.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Ulangi beban yang sama sekali lagi dan targetkan RIR {0}.",
+  "Starting weights": "Beban awal",
+  "Leave a weight blank to set it later.": "Kosongkan beban untuk mengaturnya nanti.",
+  "Enter a weight above zero.": "Masukkan beban di atas nol.",
+  "Log RIR for each set": "Catat RIR di tiap set",
+  "Weight suggestions can only use RIR if you log it.": "Saran beban hanya bisa memakai RIR kalau kamu mencatatnya.",
+  "Saved a starting weight for {0} exercise.": "Beban awal untuk {0} latihan tersimpan.",
+  "Saved starting weights for {0} exercises.": "Beban awal untuk {0} latihan tersimpan.",
+  "RIR logging is on.": "Pencatatan RIR aktif.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Dibuat oleh seseorang dari komunitas, bukan pelatih. Berlatihlah sesuai batas kemampuanmu.",
   // --- Home: change today's plan in rotation mode (#1974) ---

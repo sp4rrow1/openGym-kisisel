@@ -1,5 +1,16 @@
 // Lithuanian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "Turėjai dar bent du pakartojimus atsargoje. Pridėk {0} {1} ir grįžk prie {2} pakartojimų.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "Turėjai dar bent du pakartojimus atsargoje. Sumažink pagalbą {0} {1} ir grįžk prie {2} pakartojimų.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Pakartok tą patį svorį dar kartą ir siek RIR {0}.",
+  "Starting weights": "Pradiniai svoriai",
+  "Leave a weight blank to set it later.": "Palik svorį tuščią, jei nori jį įvesti vėliau.",
+  "Enter a weight above zero.": "Įvesk svorį, didesnį už nulį.",
+  "Log RIR for each set": "Žymėk RIR kiekvienam priėjimui",
+  "Weight suggestions can only use RIR if you log it.": "Svorių pasiūlymai gali naudoti RIR tik tada, jei jį žymi.",
+  "Saved a starting weight for {0} exercise.": "Išsaugotas pradinis svoris {0} pratimui.",
+  "Saved starting weights for {0} exercises.": "Išsaugoti pradiniai svoriai {0} pratimams.",
+  "RIR logging is on.": "RIR žymėjimas įjungtas.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Sukūrė kažkas iš bendruomenės, ne treneris. Treniruokis neperžengdamas savo ribų.",
   // --- Home: change today's plan in rotation mode (#1974) ---

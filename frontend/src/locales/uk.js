@@ -1,5 +1,16 @@
 // Ukrainian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "У тебе лишилося в запасі щонайменше два повторення. Додай {0} {1} і повернися до {2} повторень.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "У тебе лишилося в запасі щонайменше два повторення. Зменш допомогу на {0} {1} і повернися до {2} повторень.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Повтори ту саму вагу ще раз і цілься в RIR {0}.",
+  "Starting weights": "Початкові ваги",
+  "Leave a weight blank to set it later.": "Залиш поле порожнім, щоб вказати вагу пізніше.",
+  "Enter a weight above zero.": "Введи вагу більшу за нуль.",
+  "Log RIR for each set": "Записувати RIR у кожному підході",
+  "Weight suggestions can only use RIR if you log it.": "Підказки щодо ваги використовують RIR, лише якщо ти його записуєш.",
+  "Saved a starting weight for {0} exercise.": "Збережено початкову вагу для {0} вправи.",
+  "Saved starting weights for {0} exercises.": { one: 'Збережено початкову вагу для {0} вправи.', few: 'Збережено початкові ваги для {0} вправ.', many: 'Збережено початкові ваги для {0} вправ.' },
+  "RIR logging is on.": "Запис RIR увімкнено.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Це зробив хтось зі спільноти, а не тренер. Тренуйся в межах своїх можливостей.",
   // --- Home: change today's plan in rotation mode (#1974) ---

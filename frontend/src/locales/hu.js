@@ -1,5 +1,16 @@
 // Hungarian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "Legalább két extra ismétlés maradt benned. Tegyél rá {0} {1}-t, és menj vissza {2} ismétlésre.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "Legalább két extra ismétlés maradt benned. Csökkentsd a segítséget {0} {1}-val, és menj vissza {2} ismétlésre.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Ismételd meg ugyanazt a súlyt még egyszer, és célozz RIR {0}-t.",
+  "Starting weights": "Kezdősúlyok",
+  "Leave a weight blank to set it later.": "Hagyj üresen egy súlyt, ha később akarod beállítani.",
+  "Enter a weight above zero.": "Adj meg nullánál nagyobb súlyt.",
+  "Log RIR for each set": "RIR naplózása minden sorozatnál",
+  "Weight suggestions can only use RIR if you log it.": "A súlyjavaslatok csak akkor használják a RIR-t, ha naplózod.",
+  "Saved a starting weight for {0} exercise.": "Kezdősúly elmentve {0} gyakorlathoz.",
+  "Saved starting weights for {0} exercises.": "Kezdősúlyok elmentve {0} gyakorlathoz.",
+  "RIR logging is on.": "A RIR naplózása be van kapcsolva.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "A közösség egyik tagja készítette, nem edző. Edz a saját határaidon belül.",
   // --- Home: change today's plan in rotation mode (#1974) ---

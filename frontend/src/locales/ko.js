@@ -1,5 +1,16 @@
 // Korean UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "여유 반복이 최소 2회 더 있었어요. {0} {1} 올리고 {2}회로 돌아가세요.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "여유 반복이 최소 2회 더 있었어요. 보조 무게를 {0} {1} 줄이고 {2}회로 돌아가세요.",
+  "Repeat the same weight once more and aim for RIR {0}.": "같은 무게로 한 번 더, RIR {0} 목표로 해보세요.",
+  "Starting weights": "시작 무게",
+  "Leave a weight blank to set it later.": "나중에 설정하려면 무게를 비워 두세요.",
+  "Enter a weight above zero.": "0보다 큰 무게를 입력하세요.",
+  "Log RIR for each set": "세트마다 RIR 기록",
+  "Weight suggestions can only use RIR if you log it.": "RIR을 기록해야 무게 추천에 반영돼요.",
+  "Saved a starting weight for {0} exercise.": "운동 {0}개의 시작 무게를 저장했어요.",
+  "Saved starting weights for {0} exercises.": "운동 {0}개의 시작 무게를 저장했어요.",
+  "RIR logging is on.": "RIR 기록이 켜져 있어요.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "코치가 아닌 커뮤니티의 누군가가 만들었어요. 무리하지 말고 자신의 한계 안에서 운동하세요.",
   // --- Home: change today's plan in rotation mode (#1974) ---

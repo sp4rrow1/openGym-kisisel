@@ -1,5 +1,16 @@
 // Bengali UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "তোমার হাতে অন্তত আর দুইটা বাড়তি রেপ ছিল। {0} {1} বাড়াও আর {2} রেপে ফিরে যাও।",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "তোমার হাতে অন্তত আর দুইটা বাড়তি রেপ ছিল। {0} {1} কম সাপোর্ট নাও আর {2} রেপে ফিরে যাও।",
+  "Repeat the same weight once more and aim for RIR {0}.": "একই ওজন আরেকবার করো, লক্ষ্য রাখো RIR {0}।",
+  "Starting weights": "শুরুর ওজন",
+  "Leave a weight blank to set it later.": "পরে সেট করতে চাইলে ওজন ফাঁকা রাখো।",
+  "Enter a weight above zero.": "শূন্যের বেশি ওজন দাও।",
+  "Log RIR for each set": "প্রতিটি সেটে RIR লগ করো",
+  "Weight suggestions can only use RIR if you log it.": "তুমি RIR লগ করলেই কেবল ওজনের পরামর্শে এটা ব্যবহার করা যাবে।",
+  "Saved a starting weight for {0} exercise.": "{0}টি ব্যায়ামের শুরুর ওজন সেভ হয়েছে।",
+  "Saved starting weights for {0} exercises.": "{0}টি ব্যায়ামের শুরুর ওজন সেভ হয়েছে।",
+  "RIR logging is on.": "RIR লগিং চালু আছে।",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "কমিউনিটির কেউ এটা বানিয়েছেন, কোনো কোচ নন। নিজের সীমার মধ্যে থেকে ট্রেন করুন।",
   // --- Home: change today's plan in rotation mode (#1974) ---

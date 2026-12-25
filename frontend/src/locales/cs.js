@@ -1,5 +1,16 @@
 // Czech UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "Měl jsi v rezervě aspoň dvě opakování navíc. Přidej {0} {1} a vrať se na {2} opakování.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "Měl jsi v rezervě aspoň dvě opakování navíc. Uber {0} {1} pomoci a vrať se na {2} opakování.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Zopakuj stejnou váhu ještě jednou a miř na RIR {0}.",
+  "Starting weights": "Startovní váhy",
+  "Leave a weight blank to set it later.": "Nech váhu prázdnou a nastavíš ji později.",
+  "Enter a weight above zero.": "Zadej váhu vyšší než nula.",
+  "Log RIR for each set": "Zapisuj RIR u každé série",
+  "Weight suggestions can only use RIR if you log it.": "Návrhy vah můžou RIR využít, jen když ho zapisuješ.",
+  "Saved a starting weight for {0} exercise.": "Uložena startovní váha pro {0} cvik.",
+  "Saved starting weights for {0} exercises.": "Uloženy startovní váhy pro {0} cviků.",
+  "RIR logging is on.": "Zapisování RIR je zapnuté.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Vytvořil to někdo z komunity, ne trenér. Cvič v rámci svých možností.",
   // --- Home: change today's plan in rotation mode (#1974) ---

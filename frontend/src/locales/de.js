@@ -1,5 +1,16 @@
 // German UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "Du hattest mindestens zwei Wiederholungen in Reserve. Leg {0} {1} drauf und geh zurück auf {2} Wiederholungen.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "Du hattest mindestens zwei Wiederholungen in Reserve. Nimm {0} {1} weniger Hilfe und geh zurück auf {2} Wiederholungen.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Wiederhole dasselbe Gewicht noch einmal und peile RIR {0} an.",
+  "Starting weights": "Startgewichte",
+  "Leave a weight blank to set it later.": "Lass ein Gewicht leer, um es später einzutragen.",
+  "Enter a weight above zero.": "Gib ein Gewicht über null ein.",
+  "Log RIR for each set": "RIR für jeden Satz eintragen",
+  "Weight suggestions can only use RIR if you log it.": "Gewichtsvorschläge können RIR nur nutzen, wenn du es einträgst.",
+  "Saved a starting weight for {0} exercise.": "Startgewicht für {0} Übung gespeichert.",
+  "Saved starting weights for {0} exercises.": "Startgewichte für {0} Übungen gespeichert.",
+  "RIR logging is on.": "RIR-Erfassung ist an.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Von jemandem aus der Community gemacht, nicht von einem Coach. Trainier im Rahmen deiner Grenzen.",
   // --- Home: change today's plan in rotation mode (#1974) ---

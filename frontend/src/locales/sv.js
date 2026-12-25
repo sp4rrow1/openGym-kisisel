@@ -1,5 +1,16 @@
 // Swedish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "Du hade minst två extra reps i reserv. Lägg på {0} {1} och gå tillbaka till {2} reps.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "Du hade minst två extra reps i reserv. Använd {0} {1} mindre hjälp och gå tillbaka till {2} reps.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Upprepa samma vikt en gång till och sikta på RIR {0}.",
+  "Starting weights": "Startvikter",
+  "Leave a weight blank to set it later.": "Lämna en vikt tom för att ställa in den senare.",
+  "Enter a weight above zero.": "Ange en vikt över noll.",
+  "Log RIR for each set": "Logga RIR för varje set",
+  "Weight suggestions can only use RIR if you log it.": "Viktförslag kan bara använda RIR om du loggar det.",
+  "Saved a starting weight for {0} exercise.": "Sparade en startvikt för {0} övning.",
+  "Saved starting weights for {0} exercises.": "Sparade startvikter för {0} övningar.",
+  "RIR logging is on.": "RIR-loggning är på.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Gjort av någon i communityn, inte av en tränare. Träna inom dina gränser.",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -1,5 +1,16 @@
 // Hindi UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "तुम्हारे पास कम से कम दो अतिरिक्त रेप्स बाकी थे। {0} {1} बढ़ाओ और वापस {2} रेप्स पर जाओ।",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "तुम्हारे पास कम से कम दो अतिरिक्त रेप्स बाकी थे। {0} {1} कम सपोर्ट लो और वापस {2} रेप्स पर जाओ।",
+  "Repeat the same weight once more and aim for RIR {0}.": "यही वज़न एक बार और दोहराओ और RIR {0} का लक्ष्य रखो।",
+  "Starting weights": "शुरुआती वज़न",
+  "Leave a weight blank to set it later.": "बाद में सेट करने के लिए किसी वज़न को खाली छोड़ दो।",
+  "Enter a weight above zero.": "शून्य से ज़्यादा वज़न डालो।",
+  "Log RIR for each set": "हर सेट के लिए RIR दर्ज करो",
+  "Weight suggestions can only use RIR if you log it.": "वज़न सुझाव RIR का इस्तेमाल तभी कर पाएंगे जब तुम इसे दर्ज करोगे।",
+  "Saved a starting weight for {0} exercise.": "{0} एक्सरसाइज़ के लिए शुरुआती वज़न सेव किया गया।",
+  "Saved starting weights for {0} exercises.": "{0} एक्सरसाइज़ के लिए शुरुआती वज़न सेव किए गए।",
+  "RIR logging is on.": "RIR लॉगिंग चालू है।",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "इसे कम्युनिटी के किसी व्यक्ति ने बनाया है, किसी कोच ने नहीं। अपनी सीमा में रहकर ट्रेन करें।",
   // --- Home: change today's plan in rotation mode (#1974) ---

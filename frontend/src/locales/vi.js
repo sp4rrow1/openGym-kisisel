@@ -1,5 +1,16 @@
 // Vietnamese UI strings. Generated for openGym.
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "Bạn vẫn còn dư ít nhất hai lần lặp. Tăng thêm {0} {1} và quay lại {2} lần lặp.",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "Bạn vẫn còn dư ít nhất hai lần lặp. Giảm {0} {1} trợ lực và quay lại {2} lần lặp.",
+  "Repeat the same weight once more and aim for RIR {0}.": "Lặp lại mức tạ này thêm một lần nữa và nhắm tới RIR {0}.",
+  "Starting weights": "Mức tạ khởi đầu",
+  "Leave a weight blank to set it later.": "Để trống mức tạ nếu muốn đặt sau.",
+  "Enter a weight above zero.": "Nhập mức tạ lớn hơn 0.",
+  "Log RIR for each set": "Ghi RIR cho mỗi hiệp",
+  "Weight suggestions can only use RIR if you log it.": "Gợi ý mức tạ chỉ dùng RIR nếu bạn ghi lại.",
+  "Saved a starting weight for {0} exercise.": "Đã lưu mức tạ khởi đầu cho {0} bài tập.",
+  "Saved starting weights for {0} exercises.": "Đã lưu mức tạ khởi đầu cho {0} bài tập.",
+  "RIR logging is on.": "Đã bật ghi RIR.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Do một người trong cộng đồng tạo, không phải huấn luyện viên. Hãy tập trong giới hạn của bạn.",
   // --- Home: change today's plan in rotation mode (#1974) ---

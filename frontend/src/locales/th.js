@@ -1,5 +1,16 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "You had at least two extra reps in reserve. Add {0} {1} and go back to {2} reps.": "คุณยังเหลือแรงอีกอย่างน้อย 2 ครั้ง เพิ่มอีก {0} {1} แล้วกลับไปเล่น {2} ครั้ง",
+  "You had at least two extra reps in reserve. Use {0} {1} less help and go back to {2} reps.": "คุณยังเหลือแรงอีกอย่างน้อย 2 ครั้ง ลดน้ำหนักช่วยลง {0} {1} แล้วกลับไปเล่น {2} ครั้ง",
+  "Repeat the same weight once more and aim for RIR {0}.": "ใช้น้ำหนักเดิมซ้ำอีกครั้งแล้วตั้งเป้า RIR {0}",
+  "Starting weights": "น้ำหนักเริ่มต้น",
+  "Leave a weight blank to set it later.": "เว้นว่างไว้หากต้องการตั้งค่าทีหลัง",
+  "Enter a weight above zero.": "ใส่น้ำหนักมากกว่าศูนย์",
+  "Log RIR for each set": "บันทึก RIR ทุกเซต",
+  "Weight suggestions can only use RIR if you log it.": "ระบบแนะนำน้ำหนักจะใช้ RIR ได้ก็ต่อเมื่อคุณบันทึกไว้",
+  "Saved a starting weight for {0} exercise.": "บันทึกน้ำหนักเริ่มต้นสำหรับ {0} ท่าแล้ว",
+  "Saved starting weights for {0} exercises.": "บันทึกน้ำหนักเริ่มต้นสำหรับ {0} ท่าแล้ว",
+  "RIR logging is on.": "เปิดการบันทึก RIR อยู่",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "สร้างโดยคนในคอมมูนิตี้ ไม่ใช่โค้ช ฝึกให้อยู่ในขีดจำกัดของตัวเอง",
   // --- Home: change today's plan in rotation mode (#1974) ---
