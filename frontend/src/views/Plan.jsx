@@ -10,6 +10,9 @@ import {
   planHasRoutines, exportPlanFile, printWholePlan, importPlanFile,
 } from '../sheets.jsx'
 import Icon from '../components/Icon.jsx'
+import { weeklySportLine } from '../components/WeeklySport.jsx'
+import { SPORT_ICON } from '../lib/activities.js'
+import { sportOnDow } from '../lib/weekly-sport.js'
 import EmptyState from '../components/EmptyState.jsx'
 import { SeasonDeco } from '../components/Seasonal.jsx'
 import { Button, Row, Section, Segmented } from '../components/ui.jsx'
@@ -307,12 +310,17 @@ function Schedule({ S, update, nav, mode }) {
   // One weekday: what is on it at a glance, and a tap to change it (dayAssignSheet picks one
   // routine, several for a combined day, or a rest day).
   const dayRow = (d, rs = dayRoutines(d)) => {
-    return <div key={d} className="item plan-day" data-day={d} aria-label={t(DAYN[d])} {...tappable(() => dayAssignSheet(d))}>
+    const sports = sportOnDow(S, d)
+    const sportLines = sports.map(weeklySportLine)
+    return <div key={d} className="item plan-day" data-day={d} aria-label={[t(DAYN[d]), ...sportLines].join(', ')} {...tappable(() => dayAssignSheet(d))}>
       <span className={'plan-day-n' + (d === todayDow ? ' today' : '')} aria-hidden="true">{t(DAYS[d])}</span>
       <span className={'lrow-i' + (rs.length ? '' : ' rest')}><Icon name={rs.length ? glyphOf(rs[0].emoji) : 'moon'} /></span>
       <div className="grow">
         <div className="tt">{rs.length ? deriveSessionName(rs.map(r => r.name)) : t('Rest day')}</div>
-        <div className="ss">{rs.length === 1 ? exCount(rs[0].ex.length) : rs.length ? routineCount(rs.length) : t('Tap to plan something')}</div>
+        {(rs.length > 0 || !sports.length) && <div className="ss">{rs.length === 1 ? exCount(rs[0].ex.length) : rs.length ? routineCount(rs.length) : t('Tap to plan something')}</div>}
+        {sports.map((row, i) => <div key={row.id} className="ss weekly-sport-line">
+          <Icon name={SPORT_ICON[row.sport]} /><span>{sportLines[i]}</span>
+        </div>)}
       </div>
       {rs.length > 0 && <MiniBodyMap routines={rs} body={S.body} tour="plan-body" />}
       <Icon name="chevronRight" className="chev" />
@@ -321,7 +329,7 @@ function Schedule({ S, update, nav, mode }) {
   // Beside a loop, a weekday shows only what it adds to it: a routine that is in the loop already
   // is the loop's session, the same rule Home follows (effectiveRoutineIds, history.js).
   const extraRoutines = d => dayRoutines(d).filter(r => !seq.includes(r.id))
-  const plannedDays = weekOrder(ws).filter(d => extraRoutines(d).length)
+  const plannedDays = weekOrder(ws).filter(d => extraRoutines(d).length || sportOnDow(S, d).length)
   const doneCount = qv ? qv.items.filter(i => i.state === 'done').length : 0
   const stateWord = item => item.state === 'pinned' ? fmtDate(item.on, true)
     : { done: t('Done'), next: t('Up next'), later: t('Later') }[item.state]

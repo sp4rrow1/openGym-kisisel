@@ -8,6 +8,7 @@
 //  2. A clean, printable page (Save as PDF) where a single exercise never splits across
 //     a page break — each exercise, and each routine that fits, stays in one place.
 
+import { weekSportOf } from './weekly-sport.js'
 import { cleanCircuit } from './circuit.js'
 import { normalizeTempo } from './tempo.js'
 import { cleanRepHold } from './rep-hold.ts'
@@ -449,6 +450,7 @@ export function parsePlan(raw, destinationUnit = 'kg') {
     name: (data.name || '').trim(),
     routines,
     week: data.week || {},
+    ...(Object.hasOwn(data, 'weekSport') ? { weekSport: weekSportOf(data) } : {}),
     exUnit,
     customEx,
     dropped,
@@ -523,6 +525,8 @@ export function mergePlan(s, bundle, { schedule, rename = false } = {}) {
     })
   })
   if (schedule) {
+    const weekSport = weekSportOf(bundle)
+    if (weekSport.length) s.weekSport = weekSport.map(row => ({ ...row, id: uid() }))
     WEEK_DAYS.forEach(d => { delete s.week[d] })
     Object.entries(source.week || {}).forEach(([d, val]) => {
       // `[].concat` tolerates a pre-upgrade scalar bundle value. An element whose routine id

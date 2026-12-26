@@ -333,6 +333,8 @@ export default function Measurements() {
       </div>}
     </div>
 
+    <div style={{ marginBottom: 14 }}><Button onClick={() => nav('/body-progress')}>{t('Body progress')}</Button></div>
+
     <HealthBodyCard unit={S.unit} />
 
     {/* Check-in reminders (components/CheckinReminder.jsx): how often, bundled into one notification. */}

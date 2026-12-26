@@ -3694,6 +3694,18 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .plan .sect-f{margin:0 0 4px}
 .plan .list+.sect-f{padding-top:8px}
 /* a weekday: short day name, the routine's glyph (a moon on a rest day), what is on it */
+.weekly-sport-line{display:flex;align-items:baseline;gap:4px;white-space:normal}
+.weekly-sport-line svg{flex:none;width:1em;height:1em}
+.weekly-sport-line span,.weekly-sport-entry .lrow-t,.weekly-sport-prompt .lrow-t{min-width:0;overflow-wrap:anywhere}
+.weekly-sport-editor{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px}
+.weekly-sport-editor .timef{min-width:0;max-width:55%}
+.weekly-sport-editor .chips{margin:0}
+.weekly-sport-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.weekly-sport-entry{padding:6px 10px}
+.weekly-sport-entry .lrow{flex:1 1 160px;min-width:0;padding:0}
+.weekly-sport-custom .seg-sel{visibility:hidden}
+.weekly-sport-prompt{flex-wrap:wrap}
+.weekly-sport-prompt .lrow-m{min-width:0;flex-basis:120px}
 .plan-day-n{min-width:30px;flex:none;white-space:nowrap;font-size:var(--fs-subhead);font-weight:600;color:var(--label-2)}
 .plan-day-n.today{color:var(--acc-ink)}
 /* Arabic names the whole day: one column wide enough for the longest keeps the glyphs aligned */

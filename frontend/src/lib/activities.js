@@ -63,6 +63,13 @@ export const SPORT_LOAD = {
   other: { sets: 1, muscles: { quadriceps: 0.3, calves: 0.3 } },
 }
 
+export function sportMuscleLoad(sport, min) {
+  if (!Number.isFinite(min) || min <= 0) return {}
+  const load = SPORTS.includes(sport) ? SPORT_LOAD[sport] : SPORT_LOAD.other
+  const scale = load.sets * min / 30
+  return Object.fromEntries(Object.entries(load.muscles).map(([slug, weight]) => [slug, scale * weight]))
+}
+
 const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v)
 const ISO = /^\d{4}-\d{2}-\d{2}$/
 const roundKm = v => Math.round(v * 100) / 100
@@ -156,11 +163,7 @@ export function activityStimuli(S, now = Date.now(), windowMs = 30 * 86400e3) {
   for (const a of activitiesOf(S)) {
     const ts = a.at > 0 ? a.at + a.min * 60e3 : localNoon(a.d)
     if (!(ts <= now) || now - ts > windowMs) continue
-    const load = SPORT_LOAD[a.sport] || SPORT_LOAD.other
-    const scale = load.sets * a.min / 30
-    const sets = {}
-    for (const [slug, w] of Object.entries(load.muscles)) sets[slug] = scale * w
-    out.push({ timestamp: ts, sets })
+    out.push({ timestamp: ts, sets: sportMuscleLoad(a.sport, a.min) })
   }
   return out
 }

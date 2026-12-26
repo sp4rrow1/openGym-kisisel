@@ -7,7 +7,7 @@ import { effectiveRoutines, effectiveRoutineIds, nextTrainingDay, dayOverridden,
 import { streakInfo } from '../lib/streak.ts'
 import { StreakFlame, StreakMeta, StreakParty } from '../components/Streak.jsx'
 import { StreakRuleWelcome } from '../components/StreakRule.jsx'
-import { fmtNum, fmtDate, todayISO, isoOf, weekStartOf, weekDayOffset, DAYS, DAYN } from '../lib/format.ts'
+import { fmtNum, fmtDate, todayISO, isoOf, weekStartOf, weekDayOffset, DAYS, DAYN, uid } from '../lib/format.ts'
 import { t, tn, dateLocale } from '../lib/i18n.js'
 import { bwSheet, goalSheet, dayOverrideSheet, calendarSheet, starterPlanSheet, bwDeltaColor, weighInsSheet, workoutDetailSheet } from '../sheets.jsx'
 import { startOrPreview, startPickerSheet } from '../components/StartSheets.jsx'
@@ -25,11 +25,13 @@ import { WeeklySetsHomeLine } from '../components/WeeklySets.jsx'
 import { RecapHomeCard } from '../components/Recap.jsx'
 import { scheduleModeOf } from '../lib/rotation.js'
 import { useConnectionTrouble } from '../components/SyncBanner.jsx'
-import { Button } from '../components/ui.jsx'
+import { Button, Row, Section } from '../components/ui.jsx'
+import { nameIn } from '../lib/a11y-name.js'
+import { pendingSport, sportStart, weekSportOf } from '../lib/weekly-sport.js'
 import { tappable } from '../lib/use-sheet-keyboard.js'
 import { glyphOf } from '../lib/glyphs.js'
 import { dayNoteOf } from '../lib/day-notes.js'
-import { activityDays } from '../lib/activities.js'
+import { activityDays, SPORT_ICON, SPORT_LABEL, withActivity } from '../lib/activities.js'
 import { recoveryDays } from '../lib/recovery-sessions.js'
 import { weighInAt } from '../lib/bodyweight.js'
 import WeightRate from '../components/WeightRate.jsx'
@@ -43,6 +45,34 @@ import { ChallengesCard } from '../components/Challenges.jsx'
 import { MeasurementsCard } from '../components/MeasurementsCard.jsx'
 import { isOn } from '../lib/modules.js'
 import { Arranged, CustomizeLink } from '../components/PageLayout.jsx'
+
+function PendingSports({ S }) {
+  const update = useStore(s => s.update)
+  const [, refresh] = useState(0)
+  const scheduled = weekSportOf(S).length > 0
+  useEffect(() => {
+    if (!scheduled) return
+    const timer = setInterval(() => refresh(n => n + 1), 60e3)
+    return () => clearInterval(timer)
+  }, [scheduled])
+  const log = row => update(s => {
+    const current = pendingSport(s).find(r => r.id === row.id && r.d === row.d)
+    if (!current) return
+    const { d, sport, min, at } = current
+    s.activities = withActivity(s.activities, 'm' + uid(), { d, sport, min, at: sportStart(d, at), src: 'manual' })
+  })
+  const rows = pendingSport(S)
+  if (!rows.length) return null
+  return <Section>
+    {rows.map(row => {
+      const title = t('Did you play? {0}, {1} min', t(SPORT_LABEL[row.sport]), row.min)
+      const day = row.d === todayISO() ? null : fmtDate(row.d, true)
+      return <Row key={row.d + row.id} icon={SPORT_ICON[row.sport]} title={title} subtitle={day} className="weekly-sport-prompt">
+        <Button size="sm" variant="tinted" aria-label={nameIn(day ? title + ', ' + day : title, t('Log it'))} onClick={() => log(row)}>{t('Log it')}</Button>
+      </Row>
+    })}
+  </Section>
+}
 
 // Home = what to do now + a quick glance. Deep charts & history live in Stats.
 export default function Home() {
@@ -245,6 +275,7 @@ export default function Home() {
       <WeekGoals S={S} todayIds={todayRoutines.map(r => r.id)} todayOpen={!doneToday && !splitDay} />
       {/* openNutrition's fasting window (lib/sister-nutrition.js), when this device is linked. */}
       <FastingLine />
+      <PendingSports S={S} />
       {/* The row above starts today's plan in one tap, and so does the Start button in the tab
           bar — which is the whole problem when you want something else. Both jump straight into
           the planned session whenever there is one, so the Start screen (a freestyle session,

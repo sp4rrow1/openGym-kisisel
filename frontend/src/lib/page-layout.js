@@ -63,6 +63,7 @@ export const groupOf = (c, S) => (typeof c?.group === 'function' ? c.group(S) : 
 // ids switched off, S.statsLinksOff, so a row new in a later version shows up on its own.
 export const STATS_LINKS = [
   { id: 'measurements', label: 'Body measurements', needs: 'body' },
+  { id: 'bodyprogress', label: 'Body progress', needs: 'body' },
   { id: 'photos', label: 'Progress photos', needs: 'body' },
   { id: 'balance', label: 'Structural balance' },
   { id: 'journal', label: 'Journal' },

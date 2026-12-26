@@ -31,6 +31,35 @@ const italianOnlyKeys = [
   'Your training data on the server could not be read. Contact the instance admin.'
 ]
 
+// New texts of this personal build come in Turkish and Italian only; other languages show English.
+const personalKeys = new Set([
+  "Body progress",
+  "3M",
+  "6M",
+  "1Y",
+  "Upper arms",
+  "Thighs",
+  "Training level",
+  "1-3 years",
+  "3+ years",
+  "No comparison yet",
+  "{0} to {1} {2}",
+  "{0} {1} ({2}%)",
+  "Estimate in the first 12 weeks: {0} to {1} {2}",
+  "Estimated growth: {0} to {1} {2}",
+  "Grey below 0.5% (tape noise). Colour steps start at 0.5%, 1.5%, 3% and 5%.",
+  "Lats and other muscles without a tape measurement stay grey.",
+  "Log shoulders, chest, upper arms and thighs now and again in 6 to 8 weeks.",
+  "Ranges are rough coaching estimates. Actual growth varies. Tape error alone is about 1 cm.",
+  "Measurement changes",
+  "Weekly sport",
+  "Add sport",
+  "Leave blank for any time",
+  "An estimate the recovery map uses once the session is logged.",
+  "Did you play? {0}, {1} min",
+  "Log it",
+])
+
 if (!files.length) {
   console.error(`No locale files found in ${localesDir}`)
   process.exit(1)
@@ -49,7 +78,7 @@ for (const file of files) {
 // How many locales carry each key — 1 means the key was added to a single file only,
 // which is the usual shape of the bug and worth naming separately from plain gaps.
 const seen = new Map()
-for (const dict of locales.values()) for (const k of Object.keys(dict)) if (!italianOnlyKeys.includes(k)) seen.set(k, (seen.get(k) || 0) + 1)
+for (const dict of locales.values()) for (const k of Object.keys(dict)) if (!italianOnlyKeys.includes(k) && !personalKeys.has(k)) seen.set(k, (seen.get(k) || 0) + 1)
 const union = [...seen.keys()]
 
 // t('…{0}…', x) substitutes by index, so a translation that loses a {0} drops the number out of
@@ -93,6 +122,12 @@ let failed = false
 if (duplicates.length) {
   failed = true
   for (const d of duplicates) console.error(`duplicate key, ${d}`)
+}
+for (const key of personalKeys) {
+  const has = ['tr', 'it'].filter(lang => locales.get(lang)?.[key])
+  if (has.length !== 1) continue
+  failed = true
+  console.error(`${has[0] === 'tr' ? 'it' : 'tr'}.js: missing ${JSON.stringify(key)}`)
 }
 if (locales.has('it')) {
   for (const key of italianOnlyKeys) {

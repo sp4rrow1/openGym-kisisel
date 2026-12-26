@@ -9,7 +9,7 @@ export default {
   "Log RIR for each set": "Žymėk RIR kiekvienam priėjimui",
   "Weight suggestions can only use RIR if you log it.": "Svorių pasiūlymai gali naudoti RIR tik tada, jei jį žymi.",
   "Saved a starting weight for {0} exercise.": "Išsaugotas pradinis svoris {0} pratimui.",
-  "Saved starting weights for {0} exercises.": "Išsaugoti pradiniai svoriai {0} pratimams.",
+  "Saved starting weights for {0} exercises.": { one: "Išsaugoti pradiniai svoriai {0} pratimui.", few: "Išsaugoti pradiniai svoriai {0} pratimams.", many: "Išsaugoti pradiniai svoriai {0} pratimo.", other: "Išsaugoti pradiniai svoriai {0} pratimų." },
   "RIR logging is on.": "RIR žymėjimas įjungtas.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Sukūrė kažkas iš bendruomenės, ne treneris. Treniruokis neperžengdamas savo ribų.",

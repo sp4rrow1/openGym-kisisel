@@ -599,3 +599,29 @@ describe('mergePlan with rename', () => {
     expect(s.routines.map(r => r.name)).toEqual(['Leg Day', 'leg day 2', 'Leg Day', 'Arms'])
   })
 })
+
+describe('plan-share weekly sport', () => {
+  const football = { id: 'pitch', dow: 4, sport: 'football', min: 60, at: '19:00' }
+  const run = { id: 'track', dow: 1, sport: 'run', min: 30 }
+  const file = { opengym_plan: 1, routines: [] }
+
+  it('cleans a supplied field and never exports it', () => {
+    expect(parsePlan(file)).not.toHaveProperty('weekSport')
+    expect(parsePlan({ ...file, weekSport: 'bad' }).weekSport).toEqual([])
+    expect(parsePlan({ ...file, weekSport: [football, { ...run, at: '25:00' }, run] }).weekSport).toEqual([run, football])
+    // When you play is yours: an exported plan does not carry it.
+    expect(buildPlanBundle({ ...file, weekSport: [football] })).not.toHaveProperty('weekSport')
+  })
+
+  it('replaces weekly sport with fresh ids only when importing a nonempty schedule', () => {
+    const s = { routines: [], week: {}, weekSport: [run] }
+    const bundle = parsePlan({ ...file, weekSport: [football] })
+    mergePlan(s, bundle)
+    mergePlan(s, parsePlan(file), { schedule: true })
+    mergePlan(s, parsePlan({ ...file, weekSport: [] }), { schedule: true })
+    expect(s.weekSport).toEqual([run])
+    mergePlan(s, bundle, { schedule: true })
+    expect(s.weekSport).toEqual([{ ...football, id: expect.any(String) }])
+    expect(s.weekSport[0].id).not.toBe(football.id)
+  })
+})
