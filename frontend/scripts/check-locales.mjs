@@ -58,6 +58,19 @@ const personalKeys = new Set([
   "An estimate the recovery map uses once the session is logged.",
   "Did you play? {0}, {1} min",
   "Log it",
+  "Supplements",
+  "Dose",
+  "Dose, e.g. 5 g",
+  "{0} of {1} taken today",
+  "Tick off what you take every day.",
+  "Creatine monohydrate",
+  "Protein powder",
+  "25-30 g protein",
+  "Vitamin D",
+  "Days to take it",
+  "Nothing to take today.",
+  "15 µg (600 IU)",
+  "5 g",
 ])
 
 if (!files.length) {

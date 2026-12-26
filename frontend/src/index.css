@@ -3705,6 +3705,17 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .weekly-sport-entry .lrow{flex:1 1 160px;min-width:0;padding:0}
 .weekly-sport-custom .seg-sel{visibility:hidden}
 .weekly-sport-prompt{flex-wrap:wrap}
+.supp-row{display:flex;align-items:center;gap:8px}
+.supp-tick{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:48px;padding:4px 0;background:none;border:0;color:inherit;font:inherit;text-align:start}
+.supp-tick .chk{flex:none}
+.supp-text{min-width:0;display:grid;overflow-wrap:anywhere}
+.supp-editor{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 0}
+.supp-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.supp-remove{margin-inline-start:auto}
+.supp-editor .input{background:var(--surface-3)}
+.supp-off{padding-inline-start:42px;color:var(--label-2)}
+.supp-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.supp-days .chip{justify-content:center;padding-inline:0;min-width:0}
 .weekly-sport-prompt .lrow-m{min-width:0;flex-basis:120px}
 .plan-day-n{min-width:30px;flex:none;white-space:nowrap;font-size:var(--fs-subhead);font-weight:600;color:var(--label-2)}
 .plan-day-n.today{color:var(--acc-ink)}

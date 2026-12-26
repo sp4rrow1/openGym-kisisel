@@ -98,7 +98,7 @@ describe('Home body measurements card', () => {
     const ids = s => orderedCards(s, 'home').map(c => c.id)
     expect(ids(clone(DEF)).indexOf('measurements')).toBe(ids(clone(DEF)).indexOf('bodyweight') + 1)
     const old = { layout: { home: { order: ['streak', 'bodyweight', 'recap', 'recovery', 'deload', 'challenges', 'checkin'] } } }
-    expect(ids(old).slice(0, 3)).toEqual(['streak', 'bodyweight', 'measurements'])
+    expect(ids(old).slice(0, 4)).toEqual(['supplements', 'streak', 'bodyweight', 'measurements'])
   })
 
   it('is hidden on Home when switched off', () => {

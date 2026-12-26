@@ -21,6 +21,8 @@ import { isOn } from './modules.js'
 
 export const PAGES = {
   home: [
+    // The daily ticks come first. Shown or hidden is a profile switch of its own, like measurements below.
+    { id: 'supplements', label: 'Supplements', legacy: 'showSupplementCard' },
     { id: 'recap', label: 'Your week' },
     { id: 'recovery', label: 'Recovery tips', needs: 'health' },
     { id: 'deload', label: 'Deload week' },
